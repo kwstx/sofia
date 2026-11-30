@@ -1086,9 +1086,570 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // --- Residents Petri Plates (C01 – C08) + Hover-to-Wake ---
+  function renderResidentPlates() {
+    const gridEl = document.getElementById('platesGrid');
+    if (!gridEl) return;
+
+    const RESIDENTS = [
+      {
+        code: 'C01',
+        city: 'Lisbon',
+        name: 'Ines Varga',
+        role: 'Sound',
+        grid: [
+          '................',
+          '................',
+          '.........G......',
+          '........GGG.....',
+          '.....G.GGGGGG...',
+          '.....GGGGGGGGG..',
+          '......GGGGGGGG..',
+          '.....GGGGGGGGGGG',
+          '......GGGGGGGGGG',
+          '......GGGGGGGGGG',
+          '.....GGGGGGGGGGG',
+          '.....GGGGGGGGGGG',
+          '.....GGGGGGGGGGG',
+          'W...GGGGGGGGGGGG',
+          '....GGGGGGGGGGGG',
+          '....GG...GGG..G.'
+        ]
+      },
+      {
+        code: 'C02',
+        city: 'Graz',
+        name: 'Tomás Reiter',
+        role: 'Ceramics',
+        grid: [
+          '..DD..DDGG..GGGG',
+          '...GG.......DGGG',
+          '...GGG.......GGG',
+          '..GGGGD......DGG',
+          '..GGPG.......DGP',
+          '..GGGG........DG',
+          '..GGG.........DG',
+          '.....GG......DGG',
+          '.....GP......GGG',
+          '....GGGGGG...GGG',
+          '....GGGGGGG..DGG',
+          '...GGGGGGGG...GG',
+          '...GGGGGGGGG..GG',
+          '...GGGGGGGG..DGG',
+          '...GGGGGGG...DGG',
+          'W..GGG.G.....D..'
+        ]
+      },
+      {
+        code: 'C03',
+        city: 'Malmö',
+        name: 'Mei Lindqvist',
+        role: 'Typography',
+        grid: [
+          '.....D..........',
+          '.....D..........',
+          '....GG..........',
+          '.....G..GGG.....',
+          '......GGGGGG....',
+          '...G...GGGGD....',
+          '...GGGPG........',
+          'G.GGGD.DD....DDG',
+          'GGGGG..DD......G',
+          'GGGGGGG........D',
+          'GGGGGGGGG......D',
+          'GGGGGGGG......DG',
+          'GGGGGGGGG......G',
+          'GGGGGGGGGG.....D',
+          'GGGGGGGGGG...DGG',
+          'GGGGGGGG.....GGG'
+        ]
+      },
+      {
+        code: 'C04',
+        city: 'Lagos',
+        name: 'Amara Okafor',
+        role: 'Textiles',
+        grid: [
+          '.....GGGGGGGGG..',
+          '....GGGGGGGGGG..',
+          '...GGGGGGDD..GG.',
+          'W.GGGGGG.....GGG',
+          '...GGGGGG...GGGG',
+          '..GG..GG...GGDGG',
+          '.GGGG.GG...GGGGG',
+          'GGGGGG....GGGGGG',
+          'GGGGG.....GGGG..',
+          '.GGG.......GG...',
+          'GGGG............',
+          'GGG.............',
+          'GGGG............',
+          'GGGD............',
+          'GGG...........PG',
+          'GGG...........GG'
+        ]
+      },
+      {
+        code: 'C05',
+        city: 'Cluj',
+        name: 'Jonah Petrescu',
+        role: 'Film',
+        grid: [
+          '....GGGGGG....DD',
+          '...GGGGGGG......',
+          '...GGGGGGGD.....',
+          '..GGGGGGGDD...PG',
+          'GGGGGGGGGGDDP..G',
+          'GGGGGGGGGGG.G...',
+          'GGGGGGGGGGD.DG..',
+          '.GGGGGGGGG..DG..',
+          '.GG..G.GGG......',
+          '.......GGG......',
+          '................',
+          '...G............',
+          '...GG..GGG......',
+          '...GGGG.GG.....G',
+          '...GGGGGGG.....G',
+          '..G...GGGGD....G'
+        ]
+      },
+      {
+        code: 'C06',
+        city: 'Amman',
+        name: 'Sana Ibrahim',
+        role: 'Architecture',
+        grid: [
+          '...GGGGGGG.D.DDG',
+          '....GGGGGG.DDDDG',
+          '..G.GGGGGG.DDDDG',
+          '.GGGGGGGGG..DGGG',
+          '.GGGGGGGGG..GGDG',
+          '...GGGGGGG..GGGG',
+          '...GGGGGGGG.GGGG',
+          '....GGGGGGDGGGGG',
+          '.......GD.DGGGGG',
+          '.........GGGGGG.',
+          '...........G....',
+          '................',
+          '................',
+          '................',
+          '................',
+          '.W..............'
+        ]
+      },
+      {
+        code: 'C07',
+        city: 'Valencia',
+        name: 'Lucía Ferrer',
+        role: 'Painting',
+        grid: [
+          '................',
+          '................',
+          '.......GGG......',
+          '......GGGG......',
+          '....GGGGGGGGGG..',
+          '.....GGGGGGGGG..',
+          '.....GGGGGGGGGG.',
+          '....GDGGGGGGGGG.',
+          '...GGGGGGGGGDGGG',
+          '...GGGGGGGGGGGGG',
+          '......DGGGGGGGGG',
+          '......DGGGGGGGGG',
+          '......DGGGGGGGGG',
+          '...D..DGGGG.GG..',
+          '.GGGWGGGG.......',
+          'GGGGGGG.........'
+        ]
+      },
+      {
+        code: 'C08',
+        city: 'Osaka',
+        name: 'Kenji Arai',
+        role: 'Code',
+        grid: [
+          '................',
+          'W......GG.......',
+          '....PGGGG.......',
+          '.....GGG........',
+          '.....G..........',
+          'G...............',
+          'GGGGG...........',
+          'GG.DGGGP........',
+          'GGDDGGGGGG....DD',
+          'GGGGGGGGGGG..GGD',
+          '.GGG..DGGGGGPGGG',
+          '...G...DGGDGGGGG',
+          '..........DGGGGG',
+          '..........GGGGGG',
+          '...G......GGGGGG',
+          '.....P..DDGGGGGG'
+        ]
+      }
+    ];
+
+    const classMap = {
+      G: 'pl-cell is-g',
+      P: 'pl-cell is-p',
+      D: 'pl-cell is-d',
+      W: 'pl-cell is-w'
+    };
+
+    gridEl.innerHTML = '';
+
+    RESIDENTS.forEach((res) => {
+      const card = document.createElement('article');
+      card.className = 'resident-card';
+
+      const plate = document.createElement('div');
+      plate.className = 'resident-plate';
+      plate.setAttribute('aria-label', `${res.code} ${res.name} petri plate`);
+
+      const baseChars = [];
+      const cells = [];
+
+      res.grid.forEach((row) => {
+        for (let c = 0; c < 16; c++) {
+          const ch = row[c] || '.';
+          baseChars.push(ch);
+          const cell = document.createElement('span');
+          cell.className = classMap[ch] || 'pl-cell';
+          plate.appendChild(cell);
+          cells.push(cell);
+        }
+      });
+
+      // Subtle bio-growth when hovering a plate ("Hover a plate to wake it.")
+      let wakeTimer = null;
+      let liveChars = baseChars.slice();
+
+      plate.addEventListener('mouseenter', () => {
+        if (wakeTimer) clearInterval(wakeTimer);
+        wakeTimer = setInterval(() => {
+          const frontier = [];
+          for (let i = 0; i < 256; i++) {
+            if (liveChars[i] !== '.') continue;
+            const r = Math.floor(i / 16);
+            const c = i % 16;
+            const neighbors = [
+              r > 0 ? liveChars[i - 16] : '.',
+              r < 15 ? liveChars[i + 16] : '.',
+              c > 0 ? liveChars[i - 1] : '.',
+              c < 15 ? liveChars[i + 1] : '.'
+            ];
+            if (neighbors.includes('G')) frontier.push(i);
+          }
+          if (frontier.length === 0) return;
+          for (let k = 0; k < 2 && frontier.length > 0; k++) {
+            const pick = frontier.splice(Math.floor(Math.random() * frontier.length), 1)[0];
+            liveChars[pick] = Math.random() < 0.06 ? 'P' : 'G';
+            cells[pick].className = classMap[liveChars[pick]];
+          }
+        }, 220);
+      });
+
+      plate.addEventListener('mouseleave', () => {
+        if (wakeTimer) {
+          clearInterval(wakeTimer);
+          wakeTimer = null;
+        }
+        liveChars = baseChars.slice();
+        for (let i = 0; i < 256; i++) {
+          cells[i].className = classMap[baseChars[i]] || 'pl-cell';
+        }
+      });
+
+      const meta = document.createElement('div');
+      meta.className = 'resident-meta';
+      meta.textContent = `${res.code} · ${res.city}`;
+
+      const nameEl = document.createElement('h3');
+      nameEl.className = 'resident-name';
+      nameEl.textContent = res.name;
+
+      const roleEl = document.createElement('p');
+      roleEl.className = 'resident-role';
+      roleEl.textContent = res.role;
+
+      card.appendChild(plate);
+      card.appendChild(meta);
+      card.appendChild(nameEl);
+      card.appendChild(roleEl);
+      gridEl.appendChild(card);
+    });
+  }
+
+  // --- 04 — Try It Interactive Petri Sandbox (48 x 17) ---
+  function initTryPlate() {
+    const pCanvas = document.getElementById('tryPlateCanvas');
+    if (!pCanvas) return;
+    const pCtx = pCanvas.getContext('2d');
+
+    const COLS = 48;
+    const ROWS = 17;
+    let pWidth = 0;
+    let pHeight = 0;
+    let pDpr = window.devicePixelRatio || 1;
+
+    // grid[r * COLS + c] = null | { colId, state: 'G' | 'P' | 'D', age }
+    const grid = new Array(COLS * ROWS).fill(null);
+    const tryColonies = [];
+    let hoverCell = null;
+    let isDrawing = false;
+    let activeDrawColonyId = null;
+
+    function idx(c, r) {
+      return r * COLS + c;
+    }
+
+    function setCell(c, r, colId, state = 'G', age = 0) {
+      if (c < 0 || c >= COLS || r < 0 || r >= ROWS) return false;
+      const i = idx(c, r);
+      if (grid[i]) return false;
+      grid[i] = { colId, state, age };
+      const col = tryColonies.find((k) => k.id === colId);
+      if (col) col.count += 1;
+      return true;
+    }
+
+    function plantColony(c, r, labelSide = 'right') {
+      if (c < 0 || c >= COLS || r < 0 || r >= ROWS) return null;
+      const col = {
+        id: tryColonies.length + 1,
+        originC: c,
+        originR: r,
+        count: 0,
+        labelSide
+      };
+      tryColonies.push(col);
+      setCell(c, r, col.id, 'G', 0);
+      return col;
+    }
+
+    function stepTryGrowth(steps = 1) {
+      const dirs = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+      for (let s = 0; s < steps; s++) {
+        for (const col of tryColonies) {
+          const frontier = [];
+          const living = [];
+          const starved = [];
+
+          for (let r = 0; r < ROWS; r++) {
+            for (let c = 0; c < COLS; c++) {
+              const cell = grid[idx(c, r)];
+              if (!cell || cell.colId !== col.id) continue;
+              cell.age += 1;
+              if (cell.state === 'G' || cell.state === 'P') {
+                living.push({ c, r, cell });
+                for (const [dc, dr] of dirs) {
+                  const nc = c + dc;
+                  const nr = r + dr;
+                  if (nc >= 0 && nc < COLS && nr >= 0 && nr < ROWS && !grid[idx(nc, nr)]) {
+                    frontier.push({ c: nc, r: nr });
+                  }
+                }
+              } else if (cell.state === 'D') {
+                starved.push({ c, r, cell });
+              }
+            }
+          }
+
+          if (frontier.length > 0 && col.count < 370) {
+            const picks = Math.min(frontier.length, Math.max(2, Math.min(9, Math.floor(living.length * 0.145) + 2)));
+            for (let p = 0; p < picks; p++) {
+              const pick = frontier[Math.floor(Math.random() * frontier.length)];
+              const st = Math.random() < 0.014 ? 'P' : 'G';
+              setCell(pick.c, pick.r, col.id, st, 0);
+            }
+          }
+
+          // Age green cells into dark starved state
+          const oldLiving = living.filter((x) => x.cell.age > 6);
+          const starveCount = Math.min(oldLiving.length, Math.max(1, Math.ceil(oldLiving.length * 0.14)));
+          for (let k = 0; k < starveCount && oldLiving.length > 0; k++) {
+            const pickIdx = Math.floor(Math.random() * oldLiving.length);
+            const target = oldLiving.splice(pickIdx, 1)[0];
+            target.cell.state = 'D';
+            target.cell.age = 0;
+          }
+
+          // Rapidly dissolve dark starved cells back to black
+          const oldStarved = starved.filter((x) => x.cell.age > 2);
+          const clearCount = Math.min(oldStarved.length, Math.max(1, Math.ceil(oldStarved.length * 0.44)));
+          for (let k = 0; k < clearCount && oldStarved.length > 0; k++) {
+            const pickIdx = Math.floor(Math.random() * oldStarved.length);
+            const target = oldStarved.splice(pickIdx, 1)[0];
+            grid[idx(target.c, target.r)] = null;
+            col.count = Math.max(0, col.count - 1);
+          }
+        }
+      }
+    }
+
+    function drawTryReticle(x, y, cw, ch, overGreen) {
+      const armX = Math.max(3, Math.round(cw * 0.28));
+      const armY = Math.max(3, Math.round(ch * 0.28));
+      pCtx.strokeStyle = overGreen ? '#0D0E0D' : '#8E948E';
+      pCtx.lineWidth = 1.2;
+      pCtx.beginPath();
+      pCtx.moveTo(x, y + armY); pCtx.lineTo(x, y); pCtx.lineTo(x + armX, y);
+      pCtx.moveTo(x + cw - armX, y); pCtx.lineTo(x + cw, y); pCtx.lineTo(x + cw, y + armY);
+      pCtx.moveTo(x + cw, y + ch - armY); pCtx.lineTo(x + cw, y + ch); pCtx.lineTo(x + cw - armX, y + ch);
+      pCtx.moveTo(x + armX, y + ch); pCtx.lineTo(x, y + ch); pCtx.lineTo(x, y + ch - armY);
+      pCtx.stroke();
+    }
+
+    function renderTryPlate() {
+      if (!pWidth || !pHeight) return;
+      pCtx.clearRect(0, 0, pWidth, pHeight);
+
+      const cw = pWidth / COLS;
+      const ch = pHeight / ROWS;
+
+      // Draw cells
+      for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) {
+          const cell = grid[idx(c, r)];
+          if (!cell) continue;
+          if (cell.state === 'G') {
+            pCtx.fillStyle = '#00FD2D';
+          } else if (cell.state === 'P') {
+            pCtx.fillStyle = '#6254FF';
+          } else {
+            pCtx.fillStyle = '#202420';
+          }
+          pCtx.fillRect(c * cw, r * ch, cw + 0.5, ch + 0.5);
+        }
+      }
+
+      // Draw hover hollow square indicator
+      if (hoverCell) {
+        const hc = grid[idx(hoverCell.c, hoverCell.r)];
+        const overG = hc && hc.state === 'G';
+        pCtx.strokeStyle = overG ? '#0D0E0D' : '#747874';
+        pCtx.lineWidth = 1.25;
+        pCtx.strokeRect(hoverCell.c * cw + 0.75, hoverCell.r * ch + 0.75, cw - 1.5, ch - 1.5);
+      }
+
+      // Coordinate rulers (top: 05..45, left: 05..15)
+      const rulerFont = `400 ${Math.max(8, Math.round(cw * 0.36))}px "IBM Plex Mono", monospace`;
+      pCtx.font = rulerFont;
+      pCtx.textBaseline = 'middle';
+      pCtx.textAlign = 'center';
+
+      for (let c = 5; c <= 45; c += 5) {
+        const cell = grid[idx(c, 1)];
+        pCtx.fillStyle = cell && cell.state === 'G' ? '#0D0E0D' : '#6A6E6A';
+        pCtx.fillText(pad(c, 2), (c + 0.5) * cw, 1.45 * ch);
+      }
+
+      for (let r = 5; r <= 15; r += 5) {
+        const cell = grid[idx(0, r)];
+        pCtx.fillStyle = cell && cell.state === 'G' ? '#0D0E0D' : '#6A6E6A';
+        pCtx.fillText(pad(r, 2), 0.55 * cw, (r + 0.5) * ch);
+      }
+
+      // Colony origin reticles & live counters (C01 · 95, C02 · 260, etc.)
+      const labelFont = `500 ${Math.max(9, Math.round(cw * 0.42))}px "IBM Plex Mono", monospace`;
+      pCtx.font = labelFont;
+      pCtx.textBaseline = 'middle';
+
+      for (const col of tryColonies) {
+        const oc = grid[idx(col.originC, col.originR)];
+        const overG = oc && oc.state === 'G';
+        drawTryReticle(col.originC * cw, col.originR * ch, cw, ch, overG);
+
+        const labelText = `C${pad(col.id, 2)} · ${col.count}`;
+        const labelOnLeft = col.labelSide === 'left' || col.originC > COLS - 8;
+        const sampleC = labelOnLeft ? Math.max(0, col.originC - 2) : Math.min(COLS - 1, col.originC + 2);
+        const lc = grid[idx(sampleC, col.originR)];
+        pCtx.fillStyle = lc && lc.state === 'G' ? '#0D0E0D' : '#747874';
+
+        if (labelOnLeft) {
+          pCtx.textAlign = 'right';
+          pCtx.fillText(labelText, col.originC * cw - cw * 0.35, (col.originR + 0.5) * ch);
+        } else {
+          pCtx.textAlign = 'left';
+          pCtx.fillText(labelText, (col.originC + 1) * cw + cw * 0.35, (col.originR + 0.5) * ch);
+        }
+      }
+    }
+
+    function resizeTryPlate() {
+      const rect = pCanvas.getBoundingClientRect();
+      pWidth = rect.width;
+      pHeight = rect.height;
+      pDpr = window.devicePixelRatio || 1;
+      pCanvas.width = Math.round(pWidth * pDpr);
+      pCanvas.height = Math.round(pHeight * pDpr);
+      pCtx.setTransform(pDpr, 0, 0, pDpr, 0, 0);
+      renderTryPlate();
+    }
+
+    function pointerToCell(e) {
+      const rect = pCanvas.getBoundingClientRect();
+      const c = Math.floor(((e.clientX - rect.left) / rect.width) * COLS);
+      const r = Math.floor(((e.clientY - rect.top) / rect.height) * ROWS);
+      if (c < 0 || c >= COLS || r < 0 || r >= ROWS) return null;
+      return { c, r };
+    }
+
+    pCanvas.addEventListener('pointerdown', (e) => {
+      pCanvas.setPointerCapture(e.pointerId);
+      const cell = pointerToCell(e);
+      if (!cell) return;
+      isDrawing = true;
+      const existing = grid[idx(cell.c, cell.r)];
+      if (existing) {
+        activeDrawColonyId = existing.colId;
+        stepTryGrowth(2);
+      } else {
+        const col = plantColony(cell.c, cell.r, cell.c > COLS - 8 ? 'left' : 'right');
+        activeDrawColonyId = col ? col.id : null;
+      }
+      renderTryPlate();
+    });
+
+    pCanvas.addEventListener('pointermove', (e) => {
+      const cell = pointerToCell(e);
+      hoverCell = cell;
+      if (isDrawing && cell && activeDrawColonyId !== null) {
+        setCell(cell.c, cell.r, activeDrawColonyId, 'G', 0);
+      }
+      renderTryPlate();
+    });
+
+    pCanvas.addEventListener('pointerup', () => {
+      isDrawing = false;
+      activeDrawColonyId = null;
+    });
+
+    pCanvas.addEventListener('pointerleave', () => {
+      hoverCell = null;
+      isDrawing = false;
+      activeDrawColonyId = null;
+      renderTryPlate();
+    });
+
+    // Seed initial colonies matching the reference screenshots
+    plantColony(10, 4, 'right');
+    plantColony(45, 5, 'left');
+    plantColony(27, 10, 'right');
+    stepTryGrowth(34);
+
+    // Fast living growth & decay cycle (green -> dark starved -> black)
+    setInterval(() => {
+      stepTryGrowth(1);
+      renderTryPlate();
+    }, 180);
+
+    window.addEventListener('resize', resizeTryPlate);
+    resizeTryPlate();
+  }
+
   // Initialize
   renderStatMatrices();
   renderStageSprites();
+  renderResidentPlates();
+  initTryPlate();
   window.addEventListener('resize', resizeCanvas);
   resizeCanvas();
   resetSimulation(false);

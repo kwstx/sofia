@@ -1119,6 +1119,185 @@ html, body {
 }
 
 /* ==========================================================================
+   Residents Petri Plates Grid (C01 – C08)
+   ========================================================================== */
+.plates-page {
+  width: 100%;
+  background-color: var(--bg);
+  padding: 0 7.3% clamp(68px, 9.5vh, 118px);
+}
+
+.plates-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  column-gap: clamp(14px, 1.55vw, 24px);
+  row-gap: clamp(36px, 4.2vw, 56px);
+}
+
+.resident-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.resident-plate {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background-color: #0D0E0D;
+  border: 1px solid #222622;
+  display: grid;
+  grid-template-columns: repeat(16, 1fr);
+  grid-template-rows: repeat(16, 1fr);
+  gap: 0;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+  user-select: none;
+}
+
+.resident-plate:hover {
+  border-color: #394139;
+}
+
+.pl-cell {
+  width: 100%;
+  height: 100%;
+  background-color: transparent;
+}
+
+.pl-cell.is-g {
+  background-color: var(--green);
+}
+
+.pl-cell.is-p {
+  background-color: #6254FF;
+}
+
+.pl-cell.is-d {
+  background-color: #212621;
+}
+
+.pl-cell.is-w {
+  background-color: #0D0E0D;
+  box-shadow: inset 0 0 0 1px #D6DAD6;
+}
+
+.resident-meta {
+  margin-top: clamp(10px, 1vw, 14px);
+  font-family: var(--font-mono);
+  font-size: clamp(9px, 0.68vw, 10.5px);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1.25;
+  color: var(--text-dim);
+}
+
+.resident-name {
+  margin-top: 4px;
+  font-family: var(--font-sans);
+  font-size: clamp(14px, 1.12vw, 17px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: var(--text-bright);
+}
+
+.resident-role {
+  margin-top: 3px;
+  font-family: var(--font-sans);
+  font-size: clamp(11px, 0.85vw, 13px);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  color: var(--text-dim);
+}
+
+/* ==========================================================================
+   04 — Try It Interactive Petri Sandbox
+   ========================================================================== */
+.try-page {
+  width: 100%;
+  background-color: var(--bg);
+  scroll-margin-top: var(--header-h);
+  border-top: 1px solid #181A18;
+  padding-top: clamp(72px, 11.5vh, 130px);
+  padding-bottom: clamp(68px, 9.5vh, 120px);
+}
+
+.try-header {
+  width: 100%;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: clamp(44px, 6.2vh, 72px);
+}
+
+.try-meta {
+  position: absolute;
+  left: 7.3%;
+  top: clamp(8px, 0.9vw, 16px);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: clamp(9.5px, 0.72vw, 11px);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  line-height: 1;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.try-dash {
+  color: var(--text-dim);
+}
+
+.try-heading {
+  margin-left: 30.3%;
+  font-family: var(--font-sans);
+  font-size: clamp(40px, 5.1vw, 84px);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  color: var(--text-bright);
+  flex-shrink: 0;
+}
+
+.try-copy {
+  margin-left: auto;
+  margin-right: 7.3%;
+  width: clamp(220px, 20.6vw, 316px);
+  padding-bottom: clamp(4px, 0.5vw, 8px);
+  font-family: var(--font-sans);
+  font-size: clamp(12px, 0.98vw, 15px);
+  font-weight: 400;
+  line-height: 1.52;
+  letter-spacing: -0.01em;
+  color: var(--text-muted);
+}
+
+.try-plate-wrap {
+  margin: 0 7.3%;
+  border: 1px solid #222622;
+  background-color: #0D0E0D;
+  aspect-ratio: 48 / 17;
+  width: calc(100% - 14.6%);
+  position: relative;
+  overflow: hidden;
+}
+
+.try-plate-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+/* ==========================================================================
    Responsive Adjustments
    ========================================================================== */
 @media (max-width: 780px) {
@@ -1221,5 +1400,42 @@ html, body {
     margin: 0;
     width: 100%;
     padding-bottom: 0;
+  }
+
+  .plates-page {
+    padding: 0 22px 56px;
+  }
+
+  .plates-grid {
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 14px;
+    row-gap: 28px;
+  }
+
+  .try-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+    padding: 0 22px 36px;
+  }
+
+  .try-meta {
+    position: static;
+  }
+
+  .try-heading {
+    margin-left: 0;
+  }
+
+  .try-copy {
+    margin: 0;
+    width: 100%;
+    padding-bottom: 0;
+  }
+
+  .try-plate-wrap {
+    margin: 0 22px;
+    width: calc(100% - 44px);
+    aspect-ratio: 32 / 18;
   }
 }
