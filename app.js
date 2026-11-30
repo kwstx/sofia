@@ -99,6 +99,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let autoInterval = null;
   let currentStageIdx = 0;
   let activeCopyState = 0; // 0 = <202 cells, 1 = >=202 cells
+  let stageFiveUnlockedAt = 0;
 
   // Track active pixel morph RAFs so overlapping triggers cancel cleanly
   let heroMorphRaf = null;
@@ -447,6 +448,15 @@ document.addEventListener('DOMContentLoaded', () => {
     if (desiredCopyState !== activeCopyState) {
       applyCopyState(desiredCopyState, true);
     }
+
+    // Track when Stage 05 (all 5 texts) is reached so scrolling down unlocks the next page
+    if (totalCells >= COLONY_THRESHOLD) {
+      if (stageFiveUnlockedAt === 0) {
+        stageFiveUnlockedAt = performance.now();
+      }
+    } else {
+      stageFiveUnlockedAt = 0;
+    }
   }
 
   const DIRS = [
@@ -720,33 +730,60 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // --- Scroll to Grow / Shrink ---
+  // --- Scroll to Grow / Shrink (Lock landing page until all 5 stages & texts appear) ---
   let wheelCooldown = false;
   window.addEventListener('wheel', (e) => {
     if (applyModal.classList.contains('is-open') || codeModal.classList.contains('is-open')) return;
-    if (wheelCooldown) return;
-    wheelCooldown = true;
-    setTimeout(() => { wheelCooldown = false; }, 55);
+
+    // If user is already scrolled down into the residency page, allow normal scrolling
+    if (window.scrollY > 4) return;
 
     const current = getTotalCells();
+
     if (e.deltaY > 0) {
-      if (current < INCUBATE_THRESHOLD) {
-        growStep(3, INCUBATE_THRESHOLD);
-      } else if (current < STARVE_THRESHOLD) {
-        growStep(3, STARVE_THRESHOLD);
-      } else if (current < SCATTER_THRESHOLD) {
-        growStep(3, SCATTER_THRESHOLD);
-      } else if (current < COLONY_THRESHOLD) {
-        if (current >= SCATTER_THRESHOLD + 60) ensureMultiColonies();
-        growStep(4, COLONY_THRESHOLD);
-      } else {
-        ensureMultiColonies();
-        growStep(3, 820);
+      // Still progressing through stages 01 -> 05: keep page locked on landing stage
+      if (current < COLONY_THRESHOLD) {
+        e.preventDefault();
+        if (wheelCooldown) return;
+        wheelCooldown = true;
+        setTimeout(() => { wheelCooldown = false; }, 55);
+
+        if (current < INCUBATE_THRESHOLD) {
+          growStep(3, INCUBATE_THRESHOLD);
+        } else if (current < STARVE_THRESHOLD) {
+          growStep(3, STARVE_THRESHOLD);
+        } else if (current < SCATTER_THRESHOLD) {
+          growStep(3, SCATTER_THRESHOLD);
+        } else {
+          if (current >= SCATTER_THRESHOLD + 60) ensureMultiColonies();
+          growStep(4, COLONY_THRESHOLD);
+          if (getTotalCells() >= COLONY_THRESHOLD) {
+            ensureMultiColonies();
+            updateTelemetry();
+            render();
+          }
+        }
+        return;
       }
-    } else if (e.deltaY < 0 && current > 1) {
+
+      // Brief settle window after Stage 05 appears so the 5th text is seen before scrolling down
+      if (stageFiveUnlockedAt > 0 && performance.now() - stageFiveUnlockedAt < 500) {
+        e.preventDefault();
+        return;
+      }
+
+      // All 5 stages & texts have appeared: let native scroll move to #residency
+      return;
+    }
+
+    if (e.deltaY < 0 && current > 1) {
+      e.preventDefault();
+      if (wheelCooldown) return;
+      wheelCooldown = true;
+      setTimeout(() => { wheelCooldown = false; }, 55);
       shrinkToTarget(Math.max(1, current - 14));
     }
-  }, { passive: true });
+  }, { passive: false });
 
   // --- Click Canvas to Seed a New Colony ---
   canvas.addEventListener('click', (e) => {
@@ -789,6 +826,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // --- Home / Reset ---
   function handleReset(e) {
     if (e) e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
     resetSimulation(activeCopyState !== 0);
   }
 

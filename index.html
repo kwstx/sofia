@@ -12,32 +12,32 @@
 </head>
 <body>
 
-  <div class="agar-viewport" id="agarViewport">
+  <!-- Persistent Top Navigation Bar -->
+  <header class="agar-header">
+    <div class="header-left">
+      <a href="#home" class="brand-link" id="brandHome" aria-label="Agar Home">
+        <span class="brand-square" aria-hidden="true"></span>
+        <span class="brand-name">Agar</span>
+      </a>
+    </div>
 
-    <!-- Top Navigation Bar -->
-    <header class="agar-header">
-      <div class="header-left">
-        <a href="#home" class="brand-link" id="brandHome" aria-label="Agar Home">
-          <span class="brand-square" aria-hidden="true"></span>
-          <span class="brand-name">Agar</span>
-        </a>
-      </div>
+    <nav class="header-nav" aria-label="Main Navigation">
+      <a href="#residency" class="nav-item">RESIDENCY</a>
+      <a href="#programme" class="nav-item">PROGRAMME</a>
+      <a href="#residents" class="nav-item">RESIDENTS</a>
+      <a href="#questions" class="nav-item">QUESTIONS</a>
+    </nav>
 
-      <nav class="header-nav" aria-label="Main Navigation">
-        <a href="#residency" class="nav-item">RESIDENCY</a>
-        <a href="#programme" class="nav-item">PROGRAMME</a>
-        <a href="#residents" class="nav-item">RESIDENTS</a>
-        <a href="#questions" class="nav-item">QUESTIONS</a>
-      </nav>
+    <div class="header-right">
+      <button type="button" class="btn-auto" id="btnAuto" aria-pressed="false" title="Toggle automatic cell colony growth">
+        <span class="auto-dot" aria-hidden="true"></span>
+        <span>AUTO</span>
+      </button>
+      <button type="button" class="btn-apply" id="btnApply">Apply</button>
+    </div>
+  </header>
 
-      <div class="header-right">
-        <button type="button" class="btn-auto" id="btnAuto" aria-pressed="false" title="Toggle automatic cell colony growth">
-          <span class="auto-dot" aria-hidden="true"></span>
-          <span>AUTO</span>
-        </button>
-        <button type="button" class="btn-apply" id="btnApply">Apply</button>
-      </div>
-    </header>
+  <div class="agar-viewport" id="home">
 
     <!-- Main Petri Stage -->
     <main class="agar-stage" id="agarStage">
@@ -123,6 +123,29 @@
 
     </main>
   </div>
+
+  <!-- 01 — The Residency Section -->
+  <section class="residency-page" id="residency" aria-labelledby="residencyLabel">
+    <div class="residency-inner">
+      <div class="residency-meta" id="residencyLabel">
+        <span>01</span>
+        <span class="residency-dash">&mdash;</span>
+        <span>THE RESIDENCY</span>
+      </div>
+
+      <div class="residency-body">
+        <p class="residency-statement">
+          Agar is a residency for ideas that<br class="desktop-br">
+          need more time than a deadline<br class="desktop-br">
+          allows. For forty days, twelve artists<br class="desktop-br">
+          share one studio, one long table and<br class="desktop-br">
+          <mark class="residency-highlight">no brief</mark>. We don&rsquo;t ask what you will<br class="desktop-br">
+          make. We ask what you will <mark class="residency-highlight">start</mark>.
+        </p>
+      </div>
+    </div>
+    <div class="residency-divider" aria-hidden="true"></div>
+  </section>
 
   <!-- Apply Modal -->
   <div class="modal-backdrop" id="applyModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="applyModalTitle">
