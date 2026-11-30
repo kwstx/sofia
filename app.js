@@ -792,8 +792,8 @@ document.addEventListener('DOMContentLoaded', () => {
     resetSimulation(activeCopyState !== 0);
   }
 
-  btnHome.addEventListener('click', handleReset);
-  brandHome.addEventListener('click', handleReset);
+  if (btnHome) btnHome.addEventListener('click', handleReset);
+  if (brandHome) brandHome.addEventListener('click', handleReset);
 
   // --- Modals ---
   function openModal(el) {
@@ -817,11 +817,13 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.target === applyModal) closeModal(applyModal);
   });
 
-  btnCode.addEventListener('click', () => openModal(codeModal));
-  closeCodeModal.addEventListener('click', () => closeModal(codeModal));
-  codeModal.addEventListener('click', (e) => {
-    if (e.target === codeModal) closeModal(codeModal);
-  });
+  if (btnCode) btnCode.addEventListener('click', () => openModal(codeModal));
+  if (closeCodeModal) closeCodeModal.addEventListener('click', () => closeModal(codeModal));
+  if (codeModal) {
+    codeModal.addEventListener('click', (e) => {
+      if (e.target === codeModal) closeModal(codeModal);
+    });
+  }
 
   applyForm.addEventListener('submit', (e) => {
     e.preventDefault();
