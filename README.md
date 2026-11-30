@@ -2,19 +2,33 @@
 
 A pixel-perfect recreation of the Agar residency landing page: *"Everything big started as one cell."*
 
+## Complete 5-Stage Progression
+1. **`0001 CELLS` — `01 / 05 — INOCULATE`**:
+   - Headline: *"Everything big started as one cell."*
+   - Copy: *"Agar is a residency for slow ideas. Scroll, and watch one grow."*
+2. **`0202 CELLS` — `02 / 05 — INCUBATE`**:
+   - Headline: *"Give it room and time, and it grows."*
+   - Copy: *"Forty days with nothing due. Twelve artists, one shared studio."*
+3. **`0300 CELLS` — `03 / 05 — STARVE`**:
+   - Headline: *"Then it runs out of what it already knew."*
+   - Copy: *"Halfway, the easy parts are used up. That is where the work begins."*
+4. **`0465 CELLS` — `04 / 05 — SCATTER`**:
+   - Headline: *"And it breaks into new beginnings."*
+   - Copy: *"Ideas split, travel and settle. What you drop, someone picks up."*
+5. **`0656 CELLS` — `05 / 05 — COLONY`**:
+   - Headline: *"Forty days. Twelve artists. One plate."*
+   - Copy: *"Applications open 1 February and close 1 March 2027."*
+   - Multi-colony reticles (`C01`, `C02`, `C03`) and interactive *"Apply below"* CTA.
+
 ## Features
-- **Exact Pixel-Perfect Design**: Dark `#0D0E0D` aesthetic with `#00FD2D` bio-fluorescent cell, `#222622` hairline borders, and `#F1F2F1` display typography with difference blending.
-- **Pixel-by-Pixel Text Morphing**:
-  - `0001 CELLS` (`01 / 05 — INOCULATE`): *"Everything big started as one cell."*
-  - `0202 CELLS` (`02 / 05 — INCUBATE`): *"Give it room and time, and it grows."* (Twelve artists, one shared studio).
-  - `0300 CELLS` (`03 / 05 — STARVE`): *"Then it runs out of what it already knew."* (Halfway, the easy parts are used up. That is where the work begins).
-- **Interactive Bio-Cellular Growth**: Real-time canvas simulation replicating organic colony division, frontier mutant cells (`#6254FF`), and starved interior pockets (`#1D201D`).
+- **Pixel-by-Pixel Text Morphing**: Custom canvas engine dissolving and materializing text pixel-by-pixel with bio-fluorescent `#00FD2D` sparks at each milestone threshold.
+- **Organic Bio-Cellular Growth**: Interactive cellular automata simulation with frontier mutants (`#6254FF`), starved cells (`#1D201D`), and hollow scatter patterns.
 - **Interactive Controls**:
-  - `■ AUTO`: Toggle automated continuous colony growth.
-  - Scroll wheel: Grow or shrink colonies on scroll.
-  - Click canvas: Seed new colonies anywhere in the petri stage.
-  - Stage indicator (5 squares): Jump directly between residency stages.
-  - `< Home`: Instant reset to the initial single-cell state.
+  - `■ AUTO`: Automated colony progression.
+  - Scroll wheel: Grow or shrink colonies.
+  - Click canvas: Seed colonies manually.
+  - 5-square stage indicator: Direct jump between any residency stage.
+  - `< Home`: Instant reset to single-cell inoculation.
 - **Application & Source Modals**: Modals for residency applications (`Spring 2027`) and repository code access.
 
 ## Quick Start

@@ -446,6 +446,7 @@ html, body {
   letter-spacing: -0.015em;
   color: var(--text-main);
   pointer-events: auto;
+  mix-blend-mode: difference;
 }
 
 .footer-copy {

@@ -17,6 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const cellTagEl = document.getElementById('cellTag');
   const cellCountTagEl = document.getElementById('cellCountTag');
   const scrollCueEl = document.getElementById('scrollCue');
+  const seasonLabelEl = document.getElementById('seasonLabel');
   const stageDotBtns = Array.from(document.querySelectorAll('.stage-sq'));
 
   // Morphable Text Elements & Pixel Overlay Canvases
@@ -43,30 +44,47 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const INCUBATE_THRESHOLD = 202;
   const STARVE_THRESHOLD = 300;
+  const SCATTER_THRESHOLD = 465;
+  const COLONY_THRESHOLD = 656;
 
   const STAGES = [
     { code: '01', name: 'INOCULATE', targetCells: 1 },
     { code: '02', name: 'INCUBATE', targetCells: 202 },
     { code: '03', name: 'STARVE', targetCells: 300 },
-    { code: '04', name: 'BRANCH', targetCells: 480 },
-    { code: '05', name: 'BLOOM', targetCells: 660 }
+    { code: '04', name: 'SCATTER', targetCells: 465 },
+    { code: '05', name: 'COLONY', targetCells: 656 }
   ];
 
   const COPY_STATES = {
     0: {
       headline: ['Everything big', 'started as', 'one cell.'],
       footer: ['Agar is a residency for slow ideas.', 'Scroll, and watch one grow.'],
-      scrollCue: 'SCROLL'
+      scrollCue: 'SCROLL',
+      seasonLabel: 'Spring 2027'
     },
     1: {
       headline: ['Give it room', 'and time,', 'and it grows.'],
       footer: ['Forty days with nothing due.', 'Twelve artists, one shared studio.'],
-      scrollCue: 'KEEP SCROLLING'
+      scrollCue: 'KEEP SCROLLING',
+      seasonLabel: 'Spring 2027'
     },
     2: {
       headline: ['Then it runs', 'out of what it', 'already knew.'],
       footer: ['Halfway, the easy parts are used up.', 'That is where the work begins.'],
-      scrollCue: 'KEEP SCROLLING'
+      scrollCue: 'KEEP SCROLLING',
+      seasonLabel: 'Spring 2027'
+    },
+    3: {
+      headline: ['And it breaks', 'into new', 'beginnings.'],
+      footer: ['Ideas split, travel and settle.', 'What you drop, someone picks up.'],
+      scrollCue: 'KEEP SCROLLING',
+      seasonLabel: 'Spring 2027'
+    },
+    4: {
+      headline: ['Forty days.', 'Twelve artists.', 'One plate.'],
+      footer: ['Applications open 1 February', 'and close 1 March 2027.'],
+      scrollCue: 'SPRING 2027',
+      seasonLabel: 'Apply below'
     }
   };
 
@@ -270,6 +288,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (scrollCueEl) {
       scrollCueEl.textContent = nextCopy.scrollCue;
     }
+    if (seasonLabelEl) {
+      seasonLabelEl.textContent = nextCopy.seasonLabel;
+      seasonLabelEl.style.cursor = newState === 4 ? 'pointer' : 'default';
+    }
 
     if (heroMorphRaf) {
       cancelAnimationFrame(heroMorphRaf);
@@ -374,15 +396,25 @@ document.addEventListener('DOMContentLoaded', () => {
   function computeStageFromCells(total) {
     if (total < INCUBATE_THRESHOLD) return 0;
     if (total < STARVE_THRESHOLD) return 1;
-    if (total < 480) return 2;
-    if (total < 660) return 3;
+    if (total < SCATTER_THRESHOLD) return 2;
+    if (total < COLONY_THRESHOLD) return 3;
     return 4;
   }
 
   function getCopyStateForCells(total) {
+    if (total >= COLONY_THRESHOLD) return 4;
+    if (total >= SCATTER_THRESHOLD) return 3;
     if (total >= STARVE_THRESHOLD) return 2;
     if (total >= INCUBATE_THRESHOLD) return 1;
     return 0;
+  }
+
+  function isCellBrightGreen(key) {
+    for (const col of colonies) {
+      const c = col.cells.get(key);
+      if (c && !c.starved && !c.hollow) return true;
+    }
+    return false;
   }
 
   function updateTelemetry() {
@@ -400,9 +432,9 @@ document.addEventListener('DOMContentLoaded', () => {
       cellCountTagEl.textContent = String(colonies[0].cells.size);
     }
 
-    // Switch cell tag color to dark when green colony covers the tag area
+    // Switch cell tag color to dark only when bright green colony covers the tag area
     if (cellTagEl) {
-      cellTagEl.classList.toggle('over-green', occupied.has('1,0') || occupied.has('2,0'));
+      cellTagEl.classList.toggle('over-green', isCellBrightGreen('1,0') || isCellBrightGreen('2,0'));
     }
 
     // Cumulative stage dots (squares 0..currentStageIdx filled white)
@@ -410,7 +442,7 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.classList.toggle('is-active', idx <= currentStageIdx);
     });
 
-    // Trigger pixel-by-pixel text morph when crossing 0202 or 0300 cells
+    // Trigger pixel-by-pixel text morph when crossing 0202, 0300, or 0465 cells
     const desiredCopyState = getCopyStateForCells(totalCells);
     if (desiredCopyState !== activeCopyState) {
       applyCopyState(desiredCopyState, true);
@@ -440,20 +472,41 @@ document.addEventListener('DOMContentLoaded', () => {
           }
         }
 
-        // Introduce subtle starved dark interior pockets once colony approaches 0300 cells
+        // Stage 03 STARVE: subtle dark pockets; Stage 04 SCATTER: hollow out old interior
         if (col.cells.size >= 260) {
           let starvedCount = 0;
+          let hollowCount = 0;
           for (const c of col.cells.values()) {
             if (c.starved) starvedCount++;
+            if (c.hollow) hollowCount++;
           }
-          const maxStarved = Math.min(12, Math.floor((col.cells.size - 240) / 14));
+
+          const isScatterPhase = getTotalCells() >= SCATTER_THRESHOLD - 30;
+          const maxStarved = isScatterPhase
+            ? Math.min(75, Math.floor((col.cells.size - 220) * 0.25))
+            : Math.min(12, Math.floor((col.cells.size - 240) / 14));
+
           if (starvedCount < maxStarved) {
             const candidates = Array.from(col.cells.values()).filter(
-              (c) => !c.starved && !c.mutant && (Math.abs(c.gx) > 1 || Math.abs(c.gy) > 1) && c.age > 8
+              (c) => !c.starved && !c.hollow && !c.mutant && c.age > 8 && (isScatterPhase || Math.abs(c.gx) > 1 || Math.abs(c.gy) > 1)
             );
             if (candidates.length > 0) {
               const pick = candidates[Math.floor(Math.random() * candidates.length)];
               pick.starved = true;
+            }
+          }
+
+          if (isScatterPhase) {
+            const maxHollow = Math.min(160, Math.floor((col.cells.size - 340) * 0.55));
+            if (hollowCount < maxHollow) {
+              const interiorCandidates = Array.from(col.cells.values()).filter(
+                (c) => !c.hollow && !c.mutant && c.age > 14 && (c.gx * c.gx + c.gy * c.gy) < 36
+              );
+              for (let h = 0; h < 3 && interiorCandidates.length > 0; h++) {
+                const idx = Math.floor(Math.random() * interiorCandidates.length);
+                const pick = interiorCandidates.splice(idx, 1)[0];
+                pick.hollow = true;
+              }
             }
           }
         }
@@ -468,7 +521,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!occupied.has(chosen.key)) {
               occupied.add(chosen.key);
               const isMutant = col.cells.size > 30 && Math.random() < 0.018;
-              col.cells.set(chosen.key, { gx: chosen.gx, gy: chosen.gy, age: 0, mutant: isMutant, starved: false });
+              col.cells.set(chosen.key, { gx: chosen.gx, gy: chosen.gy, age: 0, mutant: isMutant, starved: false, hollow: false });
             }
           }
         }
@@ -504,9 +557,12 @@ document.addEventListener('DOMContentLoaded', () => {
       resetSimulation(activeCopyState !== 0);
       return;
     }
+    if (stageIdx >= 4) {
+      ensureMultiColonies();
+    }
     if (target > current) {
       let guard = 0;
-      while (getTotalCells() < target && guard < 400) {
+      while (getTotalCells() < target && guard < 450) {
         growStep(1, target);
         guard++;
       }
@@ -515,13 +571,13 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  function drawCornerReticle(cx, cy, size) {
+  function drawCornerReticle(cx, cy, size, overBrightGreen) {
     const half = size / 2;
     const x = cx - half;
     const y = cy - half;
     const arm = Math.max(4, Math.round(size * 0.24));
 
-    ctx.strokeStyle = '#0D0E0D';
+    ctx.strokeStyle = overBrightGreen ? '#0D0E0D' : '#747874';
     ctx.lineWidth = 1.25;
     ctx.beginPath();
     // Top-left
@@ -543,6 +599,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     for (const col of colonies) {
       for (const cell of col.cells.values()) {
+        if (cell.hollow) continue;
+
         const px = anchor.x + cell.gx * cellSize;
         const py = anchor.y + cell.gy * cellSize;
         const half = cellSize / 2;
@@ -578,9 +636,40 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
-    // Draw subtle dark origin bracket around C01 once colony expands
+    // Draw origin brackets & labels for colonies once expanded
     if (total > 8) {
-      drawCornerReticle(anchor.x, anchor.y, cellSize);
+      drawCornerReticle(anchor.x, anchor.y, cellSize, isCellBrightGreen('0,0'));
+      for (let i = 1; i < colonies.length; i++) {
+        const col = colonies[i];
+        const cx = anchor.x + col.originX * cellSize;
+        const cy = anchor.y + col.originY * cellSize;
+        const origKey = `${col.originX},${col.originY}`;
+        const overGreen = isCellBrightGreen(origKey);
+        drawCornerReticle(cx, cy, cellSize, overGreen);
+        ctx.fillStyle = overGreen ? '#0D0E0D' : '#747874';
+        ctx.font = `500 ${Math.max(10, Math.round(cellSize * 0.42))}px "IBM Plex Mono", monospace`;
+        ctx.textBaseline = 'middle';
+        ctx.fillText(`C${pad(col.id, 2)} · ${col.cells.size}`, cx + cellSize * 0.78, cy);
+      }
+    }
+  }
+
+  // Spawn secondary colonies C02 & C03 when entering Stage 05 COLONY
+  function ensureMultiColonies() {
+    if (colonies.length >= 3) return;
+    const seeds = [
+      { gx: -7, gy: -4 },
+      { gx: -10, gy: 5 }
+    ];
+    for (const s of seeds) {
+      if (colonies.length >= 3) break;
+      const key = `${s.gx},${s.gy}`;
+      const col = { id: colonies.length + 1, originX: s.gx, originY: s.gy, cells: new Map() };
+      if (!occupied.has(key)) {
+        occupied.add(key);
+        col.cells.set(key, { gx: s.gx, gy: s.gy, age: 0, mutant: false, starved: false, hollow: false });
+      }
+      colonies.push(col);
     }
   }
 
@@ -592,19 +681,25 @@ document.addEventListener('DOMContentLoaded', () => {
     btnAuto.setAttribute('aria-pressed', 'true');
     autoInterval = setInterval(() => {
       const current = getTotalCells();
-      if (current >= 700) {
+      if (current >= COLONY_THRESHOLD) {
+        ensureMultiColonies();
+        updateTelemetry();
+        render();
         stopAuto();
         return;
       }
-      // Snap cleanly on exact 0202 and 0300 cell thresholds
+      // Snap cleanly on exact 0202, 0300, 0465, and 0656 cell thresholds
       if (current < INCUBATE_THRESHOLD) {
         growStep(1, INCUBATE_THRESHOLD);
       } else if (current < STARVE_THRESHOLD) {
         growStep(1, STARVE_THRESHOLD);
+      } else if (current < SCATTER_THRESHOLD) {
+        growStep(1, SCATTER_THRESHOLD);
       } else {
-        growStep(1, 660);
+        if (current >= SCATTER_THRESHOLD + 60) ensureMultiColonies();
+        growStep(1, COLONY_THRESHOLD);
       }
-    }, 110);
+    }, 105);
   }
 
   function stopAuto() {
@@ -639,8 +734,14 @@ document.addEventListener('DOMContentLoaded', () => {
         growStep(3, INCUBATE_THRESHOLD);
       } else if (current < STARVE_THRESHOLD) {
         growStep(3, STARVE_THRESHOLD);
+      } else if (current < SCATTER_THRESHOLD) {
+        growStep(3, SCATTER_THRESHOLD);
+      } else if (current < COLONY_THRESHOLD) {
+        if (current >= SCATTER_THRESHOLD + 60) ensureMultiColonies();
+        growStep(4, COLONY_THRESHOLD);
       } else {
-        growStep(3, 660);
+        ensureMultiColonies();
+        growStep(3, 820);
       }
     } else if (e.deltaY < 0 && current > 1) {
       shrinkToTarget(Math.max(1, current - 14));
@@ -706,6 +807,11 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   btnApply.addEventListener('click', () => openModal(applyModal));
+  if (seasonLabelEl) {
+    seasonLabelEl.addEventListener('click', () => {
+      if (activeCopyState === 4) openModal(applyModal);
+    });
+  }
   closeApplyModal.addEventListener('click', () => closeModal(applyModal));
   applyModal.addEventListener('click', (e) => {
     if (e.target === applyModal) closeModal(applyModal);
