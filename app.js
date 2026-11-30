@@ -1389,8 +1389,10 @@ document.addEventListener('DOMContentLoaded', () => {
     let pHeight = 0;
     let pDpr = window.devicePixelRatio || 1;
 
-    // grid[r * COLS + c] = null | { colId, state: 'G' | 'P' | 'D', age }
+    // grid[r * COLS + c] = null | { colId, state: 'G' | 'P' | 'D', age, maxAge }
     const grid = new Array(COLS * ROWS).fill(null);
+    // Refractory nutrient cooldown so green waves glide forward cohesively
+    const cool = new Uint8Array(COLS * ROWS);
     const tryColonies = [];
     let hoverCell = null;
     let isDrawing = false;
@@ -1404,7 +1406,9 @@ document.addEventListener('DOMContentLoaded', () => {
       if (c < 0 || c >= COLS || r < 0 || r >= ROWS) return false;
       const i = idx(c, r);
       if (grid[i]) return false;
-      grid[i] = { colId, state, age };
+      const maxAge = 8 + Math.floor(Math.random() * 5);
+      grid[i] = { colId, state, age, maxAge };
+      cool[i] = 0;
       const col = tryColonies.find((k) => k.id === colId);
       if (col) col.count += 1;
       return true;
@@ -1420,65 +1424,99 @@ document.addEventListener('DOMContentLoaded', () => {
         labelSide
       };
       tryColonies.push(col);
+      // Plant a small cohesive 2x2 seed cluster so waves form smoothly
       setCell(c, r, col.id, 'G', 0);
+      setCell(c + 1, r, col.id, 'G', 0);
+      setCell(c, r + 1, col.id, 'G', 0);
       return col;
     }
 
     function stepTryGrowth(steps = 1) {
-      const dirs = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+      const dirs4 = [[1, 0], [-1, 0], [0, 1], [0, -1]];
       for (let s = 0; s < steps; s++) {
-        for (const col of tryColonies) {
-          const frontier = [];
-          const living = [];
-          const starved = [];
+        // 1. Recover nutrient cooldown on vacated black cells
+        for (let i = 0; i < cool.length; i++) {
+          if (cool[i] > 0) cool[i] -= 1;
+        }
 
-          for (let r = 0; r < ROWS; r++) {
-            for (let c = 0; c < COLS; c++) {
-              const cell = grid[idx(c, r)];
-              if (!cell || cell.colId !== col.id) continue;
-              cell.age += 1;
-              if (cell.state === 'G' || cell.state === 'P') {
-                living.push({ c, r, cell });
-                for (const [dc, dr] of dirs) {
-                  const nc = c + dc;
-                  const nr = r + dr;
-                  if (nc >= 0 && nc < COLS && nr >= 0 && nr < ROWS && !grid[idx(nc, nr)]) {
-                    frontier.push({ c: nc, r: nr });
+        const births = [];
+        const toStarve = [];
+        const toClear = [];
+
+        // 2. Evaluate cohesive wave front expansion & trailing wake decay
+        for (let r = 0; r < ROWS; r++) {
+          for (let c = 0; c < COLS; c++) {
+            const i = idx(c, r);
+            const cell = grid[i];
+
+            if (!cell) {
+              if (cool[i] > 0) continue;
+              let liveNeighbors = 0;
+              let donorColId = null;
+              for (const [dc, dr] of dirs4) {
+                const nc = c + dc;
+                const nr = r + dr;
+                if (nc < 0 || nc >= COLS || nr < 0 || nr >= ROWS) continue;
+                const nb = grid[idx(nc, nr)];
+                if (nb && (nb.state === 'G' || nb.state === 'P')) {
+                  liveNeighbors += 1;
+                  if (donorColId === null || Math.random() < 0.5) {
+                    donorColId = nb.colId;
                   }
                 }
-              } else if (cell.state === 'D') {
-                starved.push({ c, r, cell });
+              }
+              if (liveNeighbors > 0 && donorColId !== null) {
+                const prob = liveNeighbors === 1 ? 0.24 : liveNeighbors === 2 ? 0.58 : 0.88;
+                if (Math.random() < prob) {
+                  const st = Math.random() < 0.011 ? 'P' : 'G';
+                  births.push({ c, r, colId: donorColId, st });
+                }
+              }
+            } else if (cell.state === 'G' || cell.state === 'P') {
+              cell.age += 1;
+              let hasStarvedNeighbor = false;
+              for (const [dc, dr] of dirs4) {
+                const nc = c + dc;
+                const nr = r + dr;
+                if (nc < 0 || nc >= COLS || nr < 0 || nr >= ROWS) continue;
+                const nb = grid[idx(nc, nr)];
+                if (nb && nb.state === 'D') {
+                  hasStarvedNeighbor = true;
+                  break;
+                }
+              }
+              if (cell.age >= cell.maxAge || (cell.age >= 6 && hasStarvedNeighbor && Math.random() < 0.38)) {
+                toStarve.push(cell);
+              }
+            } else if (cell.state === 'D') {
+              cell.age += 1;
+              if (cell.age >= 3 || (cell.age >= 2 && Math.random() < 0.45)) {
+                toClear.push({ i, colId: cell.colId });
               }
             }
           }
+        }
 
-          if (frontier.length > 0 && col.count < 370) {
-            const picks = Math.min(frontier.length, Math.max(2, Math.min(9, Math.floor(living.length * 0.145) + 2)));
-            for (let p = 0; p < picks; p++) {
-              const pick = frontier[Math.floor(Math.random() * frontier.length)];
-              const st = Math.random() < 0.014 ? 'P' : 'G';
-              setCell(pick.c, pick.r, col.id, st, 0);
-            }
-          }
+        // 3. Apply transitions simultaneously for clean wave-front motion
+        for (const b of births) {
+          setCell(b.c, b.r, b.colId, b.st, 0);
+        }
+        for (const cell of toStarve) {
+          cell.state = 'D';
+          cell.age = 0;
+        }
+        for (const cl of toClear) {
+          grid[cl.i] = null;
+          cool[cl.i] = 7;
+          const col = tryColonies.find((k) => k.id === cl.colId);
+          if (col) col.count = Math.max(0, col.count - 1);
+        }
 
-          // Age green cells into dark starved state
-          const oldLiving = living.filter((x) => x.cell.age > 6);
-          const starveCount = Math.min(oldLiving.length, Math.max(1, Math.ceil(oldLiving.length * 0.14)));
-          for (let k = 0; k < starveCount && oldLiving.length > 0; k++) {
-            const pickIdx = Math.floor(Math.random() * oldLiving.length);
-            const target = oldLiving.splice(pickIdx, 1)[0];
-            target.cell.state = 'D';
-            target.cell.age = 0;
-          }
-
-          // Rapidly dissolve dark starved cells back to black
-          const oldStarved = starved.filter((x) => x.cell.age > 2);
-          const clearCount = Math.min(oldStarved.length, Math.max(1, Math.ceil(oldStarved.length * 0.44)));
-          for (let k = 0; k < clearCount && oldStarved.length > 0; k++) {
-            const pickIdx = Math.floor(Math.random() * oldStarved.length);
-            const target = oldStarved.splice(pickIdx, 1)[0];
-            grid[idx(target.c, target.r)] = null;
-            col.count = Math.max(0, col.count - 1);
+        // 4. Gently re-inoculate any colony that fully clears so waves stay alive
+        for (const col of tryColonies) {
+          if (col.count < 6 && cool[idx(col.originC, col.originR)] === 0) {
+            setCell(col.originC, col.originR, col.id, 'G', 0);
+            setCell(col.originC + 1, col.originR, col.id, 'G', 0);
           }
         }
       }
@@ -1633,13 +1671,13 @@ document.addEventListener('DOMContentLoaded', () => {
     plantColony(10, 4, 'right');
     plantColony(45, 5, 'left');
     plantColony(27, 10, 'right');
-    stepTryGrowth(34);
+    stepTryGrowth(20);
 
-    // Fast living growth & decay cycle (green -> dark starved -> black)
+    // Cohesive excitable wave growth & decay cycle (green -> dark trail -> black)
     setInterval(() => {
       stepTryGrowth(1);
       renderTryPlate();
-    }, 180);
+    }, 210);
 
     window.addEventListener('resize', resizeTryPlate);
     resizeTryPlate();
