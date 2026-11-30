@@ -3,211 +3,179 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Formless AI | Give your agents access to the human world</title>
-  <meta name="description" content="One API to discover, coordinate and execute human capabilities across the physical and digital world.">
+  <title>Agar — A residency for slow ideas</title>
+  <meta name="description" content="Everything big started as one cell. Agar is a residency for slow ideas. Scroll, and watch one grow. Spring 2027.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-  <!-- Master Landing Page Container -->
-  <div class="landing-wrapper" id="landingWrapper">
+  <div class="agar-viewport" id="agarViewport">
 
-    <!-- Dotted World Map Background Layer -->
-    <div class="world-map-bg" aria-hidden="true">
-      <img src="formless-map-bg.png" alt="" class="map-bg-img">
-    </div>
-
-    <!-- Navigation Header -->
-    <header class="formless-header">
-      <div class="header-inner">
-        <!-- Brand Logo -->
-        <a href="#home" class="brand-logo" aria-label="Formless AI">
-          <span class="logo-text">Formless AI</span>
+    <!-- Top Navigation Bar -->
+    <header class="agar-header">
+      <div class="header-left">
+        <a href="#home" class="brand-link" id="brandHome" aria-label="Agar Home">
+          <span class="brand-square" aria-hidden="true"></span>
+          <span class="brand-name">Agar</span>
         </a>
+      </div>
 
-        <!-- Center Nav Items -->
-        <nav class="main-nav" aria-label="Primary Navigation">
-          <ul class="nav-list">
-            <li class="nav-item"><a href="#how-it-works" class="nav-link">How it works</a></li>
-            <li class="nav-item"><a href="#capabilities" class="nav-link">Capabilities</a></li>
-            <li class="nav-item"><a href="#solutions" class="nav-link">Solutions</a></li>
-            <li class="nav-item"><a href="#developers" class="nav-link">Developers</a></li>
-            <li class="nav-item"><a href="#insights" class="nav-link">Insights</a></li>
-          </ul>
-        </nav>
+      <nav class="header-nav" aria-label="Main Navigation">
+        <a href="#residency" class="nav-item">RESIDENCY</a>
+        <a href="#programme" class="nav-item">PROGRAMME</a>
+        <a href="#residents" class="nav-item">RESIDENTS</a>
+        <a href="#questions" class="nav-item">QUESTIONS</a>
+      </nav>
 
-        <!-- Top Right Action Button -->
-        <div class="header-action">
-          <button type="button" class="btn-pill-black btn-make-request" id="btnMakeRequest">Make a request</button>
-        </div>
+      <div class="header-right">
+        <button type="button" class="btn-auto" id="btnAuto" aria-pressed="false" title="Toggle automatic cell colony growth">
+          <span class="auto-dot" aria-hidden="true"></span>
+          <span>AUTO</span>
+        </button>
+        <button type="button" class="btn-apply" id="btnApply">Apply</button>
       </div>
     </header>
 
-    <!-- Hero Content -->
-    <main class="hero-section" id="home">
-      <div class="hero-content">
+    <!-- Main Petri Stage -->
+    <main class="agar-stage" id="agarStage">
 
-        <!-- Main Headline -->
-        <h1 class="hero-title">
-          <span class="title-line">Give your agents access</span>
-          <span class="title-line">to the <span class="text-muted-gray">human world.</span></span>
-        </h1>
+      <!-- Interactive Colony Growth Canvas -->
+      <canvas class="colony-canvas" id="colonyCanvas" aria-hidden="true"></canvas>
 
-        <!-- Subtitle Description -->
-        <p class="hero-subtitle">
-          <span>One API to discover, coordinate and execute human capabilities</span>
-          <span>across the physical and digital world.</span>
-        </p>
-
-        <!-- Hero Action Buttons -->
-        <div class="hero-cta-group">
-          <button type="button" class="btn-pill-black btn-explore" id="btnExplore">Explore the platform</button>
-          <button type="button" class="btn-pill-white btn-start-building" id="btnStartBuilding">Start building</button>
-        </div>
-
-        <!-- Interactive Search / Query Pill Bar -->
-        <div class="query-bar-container">
-          <div class="query-bar" id="queryBar">
-            <!-- Search Query Input Section -->
-            <div class="query-section query-input-section">
-              <svg class="bar-icon search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="11" cy="11" r="7"></circle>
-                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-              </svg>
-              <input type="text" class="query-input" id="queryInput" value="Inspect a commercial property in London" placeholder="Describe the task for your human agent..." aria-label="Task description">
-            </div>
-
-            <!-- Divider -->
-            <div class="bar-divider" aria-hidden="true"></div>
-
-            <!-- Location Dropdown Section -->
-            <div class="query-section query-dropdown-section" id="locationDropdownWrapper">
-              <button type="button" class="dropdown-trigger" id="locationTrigger" aria-expanded="false" aria-haspopup="listbox">
-                <svg class="bar-icon pin-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                  <circle cx="12" cy="10" r="3"></circle>
-                </svg>
-                <span class="dropdown-label" id="currentLocation">London</span>
-                <svg class="chevron-icon" width="8" height="5" viewBox="0 0 8 5" fill="none">
-                  <path d="M1 1.25L4 3.75L7 1.25" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </button>
-              <ul class="dropdown-popover" id="locationPopover" role="listbox" aria-label="Select location">
-                <li role="option" class="dropdown-option is-selected" data-value="London">London</li>
-                <li role="option" class="dropdown-option" data-value="New York">New York</li>
-                <li role="option" class="dropdown-option" data-value="San Francisco">San Francisco</li>
-                <li role="option" class="dropdown-option" data-value="Tokyo">Tokyo</li>
-                <li role="option" class="dropdown-option" data-value="Berlin">Berlin</li>
-                <li role="option" class="dropdown-option" data-value="Singapore">Singapore</li>
-              </ul>
-            </div>
-
-            <!-- Divider -->
-            <div class="bar-divider" aria-hidden="true"></div>
-
-            <!-- Category / Capability Dropdown Section -->
-            <div class="query-section query-dropdown-section" id="categoryDropdownWrapper">
-              <button type="button" class="dropdown-trigger" id="categoryTrigger" aria-expanded="false" aria-haspopup="listbox">
-                <svg class="bar-icon grid-icon" width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
-                  <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
-                  <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
-                  <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
-                  <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
-                </svg>
-                <span class="dropdown-label" id="currentCategory">Inspection</span>
-                <svg class="chevron-icon" width="8" height="5" viewBox="0 0 8 5" fill="none">
-                  <path d="M1 1.25L4 3.75L7 1.25" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </button>
-              <ul class="dropdown-popover" id="categoryPopover" role="listbox" aria-label="Select capability category">
-                <li role="option" class="dropdown-option is-selected" data-value="Inspection">Inspection</li>
-                <li role="option" class="dropdown-option" data-value="Physical Verification">Physical Verification</li>
-                <li role="option" class="dropdown-option" data-value="Site Survey">Site Survey</li>
-                <li role="option" class="dropdown-option" data-value="Document Courier">Document Courier</li>
-                <li role="option" class="dropdown-option" data-value="Hardware Reset">Hardware Reset</li>
-                <li role="option" class="dropdown-option" data-value="Field Auditing">Field Auditing</li>
-              </ul>
-            </div>
-
-            <!-- Submit Request Action Button -->
-            <div class="query-submit-section">
-              <button type="button" class="btn-pill-black btn-submit-request" id="btnSubmitRequest">
-                <span>Submit request</span>
-              </button>
-            </div>
-          </div>
-        </div>
-
+      <!-- Top Coordinate Ruler (05 .. 35) -->
+      <div class="ruler-top" aria-hidden="true">
+        <span style="left: 13.7%">05</span>
+        <span style="left: 26.2%">10</span>
+        <span style="left: 38.8%">15</span>
+        <span style="left: 51.3%">20</span>
+        <span style="left: 63.9%">25</span>
+        <span style="left: 76.5%">30</span>
+        <span style="left: 89.0%">35</span>
       </div>
-    </main>
 
+      <!-- Left Coordinate Ruler (05, 10) -->
+      <div class="ruler-left" aria-hidden="true">
+        <span style="top: 39.2%">05</span>
+        <span style="top: 69.2%">10</span>
+      </div>
+
+      <!-- Telemetry Row -->
+      <div class="telemetry-row">
+        <div class="telemetry-left">
+          <span class="stage-index" id="stageIndex">01</span>
+          <span class="stage-sep">/</span>
+          <span class="stage-total">05</span>
+          <span class="stage-dash">&mdash;</span>
+          <span class="stage-name" id="stageName">INOCULATE</span>
+        </div>
+
+        <div class="telemetry-right">
+          <span class="metric-time" id="metricTime">T+00000</span>
+          <span class="metric-cells"><strong id="metricCells">0001</strong> CELLS</span>
+          <span class="metric-colonies"><strong id="metricColonies">01</strong> COLONIES</span>
+        </div>
+      </div>
+
+      <!-- Hero Display Headline -->
+      <section class="hero-block" aria-label="Introduction">
+        <h1 class="hero-headline">
+          <span>Everything big</span>
+          <span>started as</span>
+          <span>one cell.</span>
+        </h1>
+      </section>
+
+      <!-- Initial Cell Label (positioned beside the green cell) -->
+      <div class="cell-tag" id="cellTag">
+        <span class="cell-id">C01</span>
+        <span class="cell-dot">&middot;</span>
+        <span class="cell-count" id="cellCountTag">1</span>
+      </div>
+
+      <!-- Far-Right Vertical Step Indicator (5 squares) -->
+      <aside class="stage-dots" id="stageDots" aria-label="Residency Stages">
+        <button type="button" class="stage-sq is-active" data-stage="0" aria-label="Stage 1: Inoculate"></button>
+        <button type="button" class="stage-sq" data-stage="1" aria-label="Stage 2: Divide"></button>
+        <button type="button" class="stage-sq" data-stage="2" aria-label="Stage 3: Cluster"></button>
+        <button type="button" class="stage-sq" data-stage="3" aria-label="Stage 4: Branch"></button>
+        <button type="button" class="stage-sq" data-stage="4" aria-label="Stage 5: Bloom"></button>
+      </aside>
+
+      <!-- Bottom Anchor Row -->
+      <footer class="agar-footer">
+        <div class="footer-left">
+          <p>Agar is a residency for slow ideas.</p>
+          <p>Scroll, and watch one grow.</p>
+        </div>
+
+        <div class="footer-center">
+          <button type="button" class="pill-home" id="btnHome">
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 12.5L5.5 8L10 3.5"/>
+            </svg>
+            <span>Home</span>
+          </button>
+          <button type="button" class="pill-code" id="btnCode">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="8 6 2 12 8 18"></polyline>
+              <polyline points="16 6 22 12 16 18"></polyline>
+            </svg>
+            <span>Get the code</span>
+          </button>
+        </div>
+
+        <div class="footer-right">
+          <span class="scroll-cue">SCROLL</span>
+          <span class="season-label">Spring 2027</span>
+        </div>
+      </footer>
+
+    </main>
   </div>
 
-  <!-- Interactive Modal for "Make a request" / "Submit request" -->
-  <div class="modal-backdrop" id="requestModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalHeading">
-    <div class="modal-card">
-      <button type="button" class="modal-close" id="modalClose" aria-label="Close dialog">&times;</button>
-      <div class="modal-header">
-        <span class="modal-badge">AGENT-TO-HUMAN API</span>
-        <h2 class="modal-title" id="modalHeading">Dispatch Human Task</h2>
-        <p class="modal-sub">Define the autonomous agent instruction to be coordinated in the physical world.</p>
-      </div>
-
-      <form class="modal-form" id="requestForm">
-        <div class="form-group">
-          <label for="taskDesc">Task Objective</label>
-          <input type="text" id="taskDesc" name="taskDesc" value="Inspect a commercial property in London" required>
+  <!-- Apply Modal -->
+  <div class="modal-backdrop" id="applyModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="applyModalTitle">
+    <div class="modal-box">
+      <button type="button" class="modal-close" id="closeApplyModal" aria-label="Close modal">&times;</button>
+      <div class="modal-eyebrow">SPRING 2027 COHORT &middot; AGAR RESIDENCY</div>
+      <h2 class="modal-heading" id="applyModalTitle">Plant a slow idea.</h2>
+      <p class="modal-sub">Twelve weeks of uninterrupted space, tools, and peers to cultivate work that takes time.</p>
+      <form class="modal-form" id="applyForm">
+        <div class="field">
+          <label for="applicantName">NAME</label>
+          <input type="text" id="applicantName" placeholder="Ada Lovelace" required>
         </div>
-
-        <div class="form-row">
-          <div class="form-group">
-            <label for="taskLoc">Target Location</label>
-            <input type="text" id="taskLoc" name="taskLoc" value="London, UK" required>
-          </div>
-          <div class="form-group">
-            <label for="taskType">Capability Type</label>
-            <select id="taskType" name="taskType">
-              <option value="Inspection">Property Inspection</option>
-              <option value="Physical Verification">Physical Verification</option>
-              <option value="Site Survey">Site Survey</option>
-              <option value="Hardware Reset">Data Center Hands-On</option>
-            </select>
-          </div>
+        <div class="field">
+          <label for="applicantEmail">EMAIL</label>
+          <input type="email" id="applicantEmail" placeholder="ada@laboratory.org" required>
         </div>
-
-        <div class="form-group">
-          <label for="agentCaller">Agent ID / Callback Webhook</label>
-          <input type="text" id="agentCaller" name="agentCaller" placeholder="agent_92847a... or https://api.yourdomain.com/webhook" required>
+        <div class="field">
+          <label for="applicantIdea">WHAT ARE YOU GROWING?</label>
+          <textarea id="applicantIdea" rows="3" placeholder="Describe the slow idea you want to incubate..." required></textarea>
         </div>
-
-        <button type="submit" class="modal-btn-submit">
-          <span>Dispatch to Formless Network</span>
-          <svg width="14" height="10" viewBox="0 0 14 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M1 5h11M8 1l4 4-4 4"/>
-          </svg>
-        </button>
+        <button type="submit" class="modal-submit">Submit Application</button>
       </form>
     </div>
   </div>
 
-  <!-- Feedback Toast -->
-  <div class="toast-popup" id="toastPopup" role="status" aria-live="polite">
-    Task dispatched to human coordinator node. Execution stream initialized.
+  <!-- Get The Code Modal -->
+  <div class="modal-backdrop" id="codeModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="codeModalTitle">
+    <div class="modal-box">
+      <button type="button" class="modal-close" id="closeCodeModal" aria-label="Close modal">&times;</button>
+      <div class="modal-eyebrow">SOURCE &middot; AGAR LANDING</div>
+      <h2 class="modal-heading" id="codeModalTitle">Get the code</h2>
+      <p class="modal-sub">Clean HTML, CSS, and interactive cellular colony simulation with zero build dependencies.</p>
+      <pre class="code-snippet"><code>git clone https://github.com/kwstx/sofia.git
+cd sofia &amp;&amp; node server.js</code></pre>
+      <button type="button" class="modal-submit" id="btnCopyCode">Copy Command</button>
+    </div>
   </div>
 
-  <!-- Pixel Perfection Comparison Overlay (Hotkey: O) -->
-  <div class="diff-control-corner">
-    <button type="button" class="btn-diff-toggle" id="btnDiffToggle" title="Toggle 50% opacity reference overlay (Hotkey: O)">
-      <span>Overlay Match</span>
-      <span class="diff-status" id="diffStatus">Off</span>
-    </button>
-  </div>
-  <div class="reference-overlay-layer" id="referenceOverlay" aria-hidden="true">
-    <img src="formless-reference.jpg" alt="Pixel Perfect Reference" class="ref-img">
-  </div>
+  <!-- Toast Notification -->
+  <div class="agar-toast" id="agarToast" role="status" aria-live="polite"></div>
 
   <script src="app.js"></script>
 </body>

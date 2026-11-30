@@ -1,26 +1,25 @@
-# Formless AI — Give your agents access to the human world
+# Agar — Residency for Slow Ideas
 
-Pixel-perfect recreation of the Formless AI landing page.
+A pixel-perfect recreation of the Agar residency landing page: *"Everything big started as one cell."*
 
-One API to discover, coordinate and execute human capabilities across the physical and digital world.
-
-## Key Highlights
-- **Pixel-Accurate Layout & Typography**: Recreated with `Plus Jakarta Sans` and `Inter`, matching font weights, spacing, colors, and the signature muted gray `"human world."` gradient text.
-- **Authentic Dotted World Map Background**: Preserves the world map dot-grid pattern with pure white backdrop integration.
-- **Interactive Multi-Section Query Pill Bar**:
-  - Task search input prefilled with `"Inspect a commercial property in London"`
-  - Interactive Location dropdown selector (`London`, `New York`, `San Francisco`, `Tokyo`, `Berlin`, `Singapore`)
-  - Interactive Capability Category selector (`Inspection`, `Physical Verification`, `Site Survey`, etc.)
-  - `"Submit request"` action button
-- **Human Dispatch Modal & Toast Notifications**: Complete agent task dispatch simulation with callback webhook configurations.
-- **Built-in Visual Comparison Tool**: Press **`O`** or click **"Overlay Match"** in the lower-right corner to toggle a 50% opacity overlay of the reference design for direct visual validation.
+## Features
+- **Exact Pixel-Perfect Design**: Dark `#0D0E0D` aesthetic with `#00FD2D` bio-fluorescent cell, `#222622` hairline borders, and `#F1F2F1` display typography.
+- **Interactive Bio-Cellular Growth**: Real-time canvas simulation replicating organic colony division (`INOCULATE`, `DIVIDE`, `CLUSTER`, `BRANCH`, `BLOOM`).
+- **Interactive Controls**:
+  - `■ AUTO`: Toggle automated continuous colony growth.
+  - Scroll wheel: Grow or shrink colonies on scroll.
+  - Click canvas: Seed new colonies anywhere in the petri stage.
+  - Stage indicator (5 squares): Jump directly between residency stages.
+  - `< Home`: Instant reset to the initial single-cell state.
+- **Application & Source Modals**: Modals for residency applications (`Spring 2027`) and repository code access.
 
 ## Quick Start
 Open `index.html` directly in your browser:
 ```bash
 # file:///C:/Users/galan/Sofia2/index.html
 ```
-Or start a local static server:
+Or start a local web server:
 ```bash
 node server.js
 ```
+Then visit `http://localhost:3001`.
