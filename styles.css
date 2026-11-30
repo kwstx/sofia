@@ -63,13 +63,13 @@ html, body {
 }
 
 .map-bg-img {
-  width: 86%;
-  height: 86%;
-  max-width: 1320px;
+  width: 95%;
+  height: 95%;
+  max-width: 1550px;
   object-fit: contain;
-  object-position: center 40%;
+  object-position: center 38%;
   display: block;
-  transform: scale(0.9);
+  transform: scale(1.02);
   transform-origin: center center;
 }
 
