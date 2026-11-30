@@ -892,6 +892,233 @@ html, body {
 }
 
 /* ==========================================================================
+   02 — Programme Section (Underneath Key Figures)
+   ========================================================================== */
+.programme-page {
+  width: 100%;
+  background-color: var(--bg);
+  scroll-margin-top: var(--header-h);
+  padding-top: clamp(72px, 11.5vh, 130px);
+  padding-bottom: 0;
+}
+
+.programme-inner {
+  width: 100%;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: clamp(50px, 7.8vh, 88px);
+}
+
+.programme-meta {
+  position: absolute;
+  left: 7.3%;
+  top: clamp(8px, 0.9vw, 16px);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: clamp(9.5px, 0.72vw, 11px);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  line-height: 1;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.programme-dash {
+  color: var(--text-dim);
+}
+
+.programme-heading {
+  margin-left: 30.3%;
+  font-family: var(--font-sans);
+  font-size: clamp(40px, 5.1vw, 84px);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  color: var(--text-bright);
+  flex-shrink: 0;
+}
+
+.programme-heading span {
+  display: block;
+}
+
+.programme-copy {
+  margin-left: auto;
+  margin-right: 7.3%;
+  width: clamp(210px, 20.2vw, 310px);
+  padding-bottom: clamp(4px, 0.5vw, 8px);
+  font-family: var(--font-sans);
+  font-size: clamp(12px, 0.98vw, 15px);
+  font-weight: 400;
+  line-height: 1.52;
+  letter-spacing: -0.01em;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Programme Stages List (Inoculate / Incubate / Starve)
+   ========================================================================== */
+.stages-list-page {
+  width: 100%;
+  background-color: var(--bg);
+  padding: 0 7.3% clamp(56px, 8vh, 96px);
+}
+
+.stages-list {
+  width: 100%;
+  border-top: 1px solid #1C1F1C;
+}
+
+.stage-row {
+  display: grid;
+  grid-template-columns: 21% 21% 21% 37%;
+  align-items: center;
+  padding: clamp(24px, 2.9vw, 38px) 0;
+  border-bottom: 1px solid #1C1F1C;
+}
+
+.stage-sprite {
+  display: grid;
+  grid-template-columns: repeat(16, clamp(4.5px, 0.52vw, 7.5px));
+  grid-template-rows: repeat(15, clamp(4.5px, 0.52vw, 7.5px));
+  gap: 0;
+  width: fit-content;
+  user-select: none;
+}
+
+.sp-cell {
+  width: 100%;
+  height: 100%;
+  background-color: transparent;
+}
+
+.sp-cell.is-g {
+  background-color: var(--green);
+}
+
+.sp-cell.is-d {
+  background-color: #2D362D;
+}
+
+.sp-cell.is-k {
+  background-color: #161916;
+}
+
+.sp-cell.is-w {
+  background-color: #0D0E0D;
+  box-shadow: inset 0 0 0 1px #D6DAD6;
+}
+
+.sp-cell.is-b {
+  background-color: var(--green);
+  box-shadow: inset 0 0 0 1px #0D0E0D;
+}
+
+.stage-days {
+  font-family: var(--font-mono);
+  font-size: clamp(9.5px, 0.72vw, 11px);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+
+.stage-heading {
+  font-family: var(--font-sans);
+  font-size: clamp(19px, 1.82vw, 28px);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: var(--text-bright);
+  margin: 0;
+}
+
+.stage-desc {
+  font-family: var(--font-sans);
+  font-size: clamp(12.5px, 1.02vw, 15.5px);
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* ==========================================================================
+   03 — Residents Section (Underneath Programme Stages)
+   ========================================================================== */
+.residents-page {
+  width: 100%;
+  background-color: var(--bg);
+  scroll-margin-top: var(--header-h);
+  border-top: 1px solid #181A18;
+  padding-top: clamp(72px, 11.5vh, 130px);
+  padding-bottom: clamp(52px, 8vh, 92px);
+}
+
+.residents-inner {
+  width: 100%;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+}
+
+.residents-meta {
+  position: absolute;
+  left: 7.3%;
+  top: clamp(8px, 0.9vw, 16px);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: clamp(9.5px, 0.72vw, 11px);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  line-height: 1;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.residents-dash {
+  color: var(--text-dim);
+}
+
+.residents-heading {
+  margin-left: 30.3%;
+  font-family: var(--font-sans);
+  font-size: clamp(40px, 5.1vw, 84px);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  color: var(--text-bright);
+  flex-shrink: 0;
+}
+
+.residents-heading span {
+  display: block;
+}
+
+.residents-copy {
+  margin-left: auto;
+  margin-right: 7.3%;
+  width: clamp(225px, 21.5vw, 330px);
+  padding-bottom: clamp(4px, 0.5vw, 8px);
+  font-family: var(--font-sans);
+  font-size: clamp(12px, 0.98vw, 15px);
+  font-weight: 400;
+  line-height: 1.52;
+  letter-spacing: -0.01em;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
    Responsive Adjustments
    ========================================================================== */
 @media (max-width: 780px) {
@@ -942,5 +1169,57 @@ html, body {
 
   .stat-col:nth-child(n + 3) {
     border-top: 1px solid #1C1F1C;
+  }
+
+  .programme-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    padding: 0 22px 48px;
+  }
+
+  .programme-meta {
+    position: static;
+  }
+
+  .programme-heading {
+    margin-left: 0;
+  }
+
+  .programme-copy {
+    margin: 0;
+    width: 100%;
+    padding-bottom: 0;
+  }
+
+  .stages-list-page {
+    padding: 0 22px 48px;
+  }
+
+  .stage-row {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 28px 0;
+  }
+
+  .residents-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    padding: 0 22px;
+  }
+
+  .residents-meta {
+    position: static;
+  }
+
+  .residents-heading {
+    margin-left: 0;
+  }
+
+  .residents-copy {
+    margin: 0;
+    width: 100%;
+    padding-bottom: 0;
   }
 }

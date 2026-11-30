@@ -1007,8 +1007,88 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // --- Programme Stage Colony Sprites (Inoculate, Incubate, Starve) ---
+  function renderStageSprites() {
+    const SPRITES = {
+      inoculate: [
+        '.....G..GG......',
+        '....GGGGGG......',
+        '..GGGGGGGG......',
+        '..GGGGGGGG......',
+        '.GGGGGGGGG......',
+        '.GGGGGGGGGG.....',
+        '.GGGGGGGGGGG....',
+        '.GGGGGGGGGGG....',
+        '.GGGGGGGGGG.....',
+        '.GGGGGGGGG......',
+        '..GGGGGGKD......',
+        '..GGGG.KK.......',
+        '..DGGG.KK....KG.',
+        '...GG.KDD.WK.GG.',
+        '................'
+      ],
+      incubate: [
+        '.....GGGG.......',
+        '....GGGGDG......',
+        '...GGGGDDGG.....',
+        '...GGGGGGDGG....',
+        '...GGGGDGGGG....',
+        '....GGGGGGGG....',
+        '...GGGGGDGGGG...',
+        '...GGGGDDGGGG...',
+        '....GGGGDDGGG...',
+        '.....GGGGGGGG...',
+        '.....GGGGGGGGG..',
+        '....GGGGGGGGGG..',
+        '.....GGGGGGGBG..',
+        '......GGGGGGGG..',
+        '.......GG..GG...'
+      ],
+      starve: [
+        '......GG.GG.....',
+        '.....DKKKKD.....',
+        '....DKKKKKKG....',
+        '...GKKKKKKKDG...',
+        '...GGKKKKKKDGG..',
+        '...GGKKKKKKDGG..',
+        '...DGGKKKKKDGG..',
+        '....GGGKKKKKDG..',
+        '...GGGGGDDDDDG..',
+        '..GGGBGGGGGGGG..',
+        '..GGGGGGGGGGGG..',
+        '...GGGGGGGGGGG..',
+        '...GGGGGGGGGGG..',
+        '....GGGGGGGGGG..',
+        '......GGGGGGG...'
+      ]
+    };
+
+    const classMap = {
+      G: 'sp-cell is-g',
+      D: 'sp-cell is-d',
+      K: 'sp-cell is-k',
+      W: 'sp-cell is-w',
+      B: 'sp-cell is-b'
+    };
+
+    document.querySelectorAll('.stage-sprite[data-sprite]').forEach((container) => {
+      const key = container.getAttribute('data-sprite');
+      const rows = SPRITES[key];
+      if (!rows) return;
+      container.innerHTML = '';
+      rows.forEach((row) => {
+        for (let c = 0; c < row.length; c++) {
+          const cell = document.createElement('span');
+          cell.className = classMap[row[c]] || 'sp-cell';
+          container.appendChild(cell);
+        }
+      });
+    });
+  }
+
   // Initialize
   renderStatMatrices();
+  renderStageSprites();
   window.addEventListener('resize', resizeCanvas);
   resizeCanvas();
   resetSimulation(false);
