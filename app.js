@@ -1,6 +1,6 @@
 /**
  * AGAR — Residency for Slow Ideas
- * Exact initial frame + interactive bio-cellular colony simulation
+ * Interactive bio-cellular colony simulation + pixel-by-pixel text morphing at 0202 cells
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -16,7 +16,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const metricColoniesEl = document.getElementById('metricColonies');
   const cellTagEl = document.getElementById('cellTag');
   const cellCountTagEl = document.getElementById('cellCountTag');
+  const scrollCueEl = document.getElementById('scrollCue');
   const stageDotBtns = Array.from(document.querySelectorAll('.stage-sq'));
+
+  // Morphable Text Elements & Pixel Overlay Canvases
+  const heroHeadlineEl = document.getElementById('heroHeadline');
+  const heroPixelCanvas = document.getElementById('heroPixelCanvas');
+  const footerCopyEl = document.getElementById('footerCopy');
+  const footerPixelCanvas = document.getElementById('footerPixelCanvas');
 
   // Controls & Modals
   const btnAuto = document.getElementById('btnAuto');
@@ -34,15 +41,36 @@ document.addEventListener('DOMContentLoaded', () => {
   const btnCopyCode = document.getElementById('btnCopyCode');
   const toastEl = document.getElementById('agarToast');
 
+  const INCUBATE_THRESHOLD = 202;
+  const STARVE_THRESHOLD = 300;
+
   const STAGES = [
     { code: '01', name: 'INOCULATE', targetCells: 1 },
-    { code: '02', name: 'DIVIDE', targetCells: 14 },
-    { code: '03', name: 'CLUSTER', targetCells: 48 },
-    { code: '04', name: 'BRANCH', targetCells: 130 },
-    { code: '05', name: 'BLOOM', targetCells: 320 }
+    { code: '02', name: 'INCUBATE', targetCells: 202 },
+    { code: '03', name: 'STARVE', targetCells: 300 },
+    { code: '04', name: 'BRANCH', targetCells: 480 },
+    { code: '05', name: 'BLOOM', targetCells: 660 }
   ];
 
-  // Grid-based organic cellular state
+  const COPY_STATES = {
+    0: {
+      headline: ['Everything big', 'started as', 'one cell.'],
+      footer: ['Agar is a residency for slow ideas.', 'Scroll, and watch one grow.'],
+      scrollCue: 'SCROLL'
+    },
+    1: {
+      headline: ['Give it room', 'and time,', 'and it grows.'],
+      footer: ['Forty days with nothing due.', 'Twelve artists, one shared studio.'],
+      scrollCue: 'KEEP SCROLLING'
+    },
+    2: {
+      headline: ['Then it runs', 'out of what it', 'already knew.'],
+      footer: ['Halfway, the easy parts are used up.', 'That is where the work begins.'],
+      scrollCue: 'KEEP SCROLLING'
+    }
+  };
+
+  // Simulation state
   let dpr = window.devicePixelRatio || 1;
   let width = 0;
   let height = 0;
@@ -52,8 +80,13 @@ document.addEventListener('DOMContentLoaded', () => {
   let autoRunning = false;
   let autoInterval = null;
   let currentStageIdx = 0;
+  let activeCopyState = 0; // 0 = <202 cells, 1 = >=202 cells
 
-  // Each colony: { id, originGx, originGy, cells: Map<"gx,gy", {gx, gy, age}> }
+  // Track active pixel morph RAFs so overlapping triggers cancel cleanly
+  let heroMorphRaf = null;
+  let footerMorphRaf = null;
+
+  // Each colony: { id, originX, originY, cells: Map<"gx,gy", {gx, gy, age, mutant}> }
   let colonies = [];
   let occupied = new Set();
 
@@ -62,13 +95,231 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function getAnchorPixel() {
-    // Matches exact reference position: x ≈ 68.5% of viewport width, y ≈ 44.5% of stage height
     return {
       x: Math.round(width * 0.685),
       y: Math.round(height * 0.445)
     };
   }
 
+  // =========================================================================
+  // Pixel-by-Pixel Text Morph Animation Engine
+  // =========================================================================
+  function sampleLinesToPixelGrid(lines, fontStr, lineHeightPx, canvasW, canvasH, padX, padY, pixelSize, letterSpacingPx) {
+    const off = document.createElement('canvas');
+    off.width = canvasW;
+    off.height = canvasH;
+    const octx = off.getContext('2d', { willReadFrequently: true });
+
+    octx.clearRect(0, 0, canvasW, canvasH);
+    octx.fillStyle = '#FFFFFF';
+    octx.font = fontStr;
+    octx.textBaseline = 'top';
+    if ('letterSpacing' in octx) {
+      octx.letterSpacing = `${letterSpacingPx}px`;
+    }
+
+    lines.forEach((line, idx) => {
+      octx.fillText(line, padX, padY + idx * lineHeightPx);
+    });
+
+    const imgData = octx.getImageData(0, 0, canvasW, canvasH).data;
+    const grid = new Set();
+
+    for (let y = 0; y < canvasH; y += pixelSize) {
+      for (let x = 0; x < canvasW; x += pixelSize) {
+        // Sample center of each pixel block
+        const sx = Math.min(canvasW - 1, x + Math.floor(pixelSize / 2));
+        const sy = Math.min(canvasH - 1, y + Math.floor(pixelSize / 2));
+        const alpha = imgData[(sy * canvasW + sx) * 4 + 3];
+        if (alpha > 85) {
+          grid.add(`${x},${y}`);
+        }
+      }
+    }
+    return grid;
+  }
+
+  function runPixelMorph({
+    textEl,
+    overlayCanvas,
+    fromLines,
+    toLines,
+    pixelSize,
+    durationMs,
+    textColor,
+    tagType,
+    onSetRaf
+  }) {
+    const style = window.getComputedStyle(textEl);
+    const fontSize = parseFloat(style.fontSize) || 64;
+    const lineHeight = parseFloat(style.lineHeight) || fontSize * 1.05;
+    const fontWeight = style.fontWeight || '500';
+    const fontFamily = style.fontFamily || 'Inter, sans-serif';
+    const letterSpacing = parseFloat(style.letterSpacing) || 0;
+    const fontStr = `${fontWeight} ${fontSize}px ${fontFamily}`;
+
+    const padX = 8;
+    const padY = 12;
+    const maxLines = Math.max(fromLines.length, toLines.length);
+
+    // Measure widest line across both states
+    const measCanvas = document.createElement('canvas');
+    const mctx = measCanvas.getContext('2d');
+    mctx.font = fontStr;
+    if ('letterSpacing' in mctx) {
+      mctx.letterSpacing = `${letterSpacing}px`;
+    }
+    let maxW = 0;
+    [...fromLines, ...toLines].forEach((l) => {
+      const w = mctx.measureText(l).width;
+      if (w > maxW) maxW = w;
+    });
+
+    const cw = Math.ceil(maxW + padX * 2 + 24);
+    const ch = Math.ceil(maxLines * lineHeight + padY * 2 + 16);
+
+    overlayCanvas.width = cw;
+    overlayCanvas.height = ch;
+    overlayCanvas.style.width = `${cw}px`;
+    overlayCanvas.style.height = `${ch}px`;
+
+    const fromGrid = sampleLinesToPixelGrid(fromLines, fontStr, lineHeight, cw, ch, padX, padY, pixelSize, letterSpacing);
+    const toGrid = sampleLinesToPixelGrid(toLines, fontStr, lineHeight, cw, ch, padX, padY, pixelSize, letterSpacing);
+
+    // Build per-pixel transition particles
+    const pixels = [];
+    const allKeys = new Set([...fromGrid, ...toGrid]);
+
+    allKeys.forEach((key) => {
+      const [xStr, yStr] = key.split(',');
+      const x = parseInt(xStr, 10);
+      const y = parseInt(yStr, 10);
+      const inFrom = fromGrid.has(key);
+      const inTo = toGrid.has(key);
+
+      // Horizontal sweep + organic per-pixel jitter
+      const nx = x / Math.max(1, cw);
+      const jitter = Math.random() * 0.52;
+      const threshold = Math.min(0.95, Math.max(0.02, nx * 0.42 + jitter));
+
+      pixels.push({ x, y, inFrom, inTo, threshold });
+    });
+
+    // Update underlying DOM text immediately while hidden so layout stays accurate
+    textEl.innerHTML = toLines.map((line) => `<${tagType}>${line}</${tagType}>`).join('');
+    textEl.classList.add('is-morphing');
+
+    const pctx = overlayCanvas.getContext('2d');
+    const startTime = performance.now();
+
+    function step(now) {
+      const elapsed = now - startTime;
+      const progress = Math.min(1, elapsed / durationMs);
+
+      pctx.clearRect(0, 0, cw, ch);
+
+      for (let i = 0; i < pixels.length; i++) {
+        const p = pixels[i];
+
+        if (p.inFrom && p.inTo) {
+          // Shared pixel stays crisp (slight green pulse right at threshold)
+          const dist = Math.abs(progress - p.threshold);
+          pctx.fillStyle = dist < 0.045 ? '#00FD2D' : textColor;
+          pctx.fillRect(p.x, p.y, pixelSize, pixelSize);
+        } else if (p.inFrom && !p.inTo) {
+          // Old pixel dissolving out pixel-by-pixel
+          if (progress < p.threshold) {
+            pctx.fillStyle = textColor;
+            pctx.fillRect(p.x, p.y, pixelSize, pixelSize);
+          } else if (progress < p.threshold + 0.07) {
+            // Brief bio-green flash as pixel dissolves
+            pctx.fillStyle = '#00FD2D';
+            pctx.fillRect(p.x, p.y, pixelSize, pixelSize);
+          }
+        } else if (!p.inFrom && p.inTo) {
+          // New pixel materializing pixel-by-pixel
+          if (progress >= p.threshold + 0.07) {
+            pctx.fillStyle = textColor;
+            pctx.fillRect(p.x, p.y, pixelSize, pixelSize);
+          } else if (progress >= p.threshold) {
+            // Brief bio-green spark as pixel locks in
+            pctx.fillStyle = '#00FD2D';
+            pctx.fillRect(p.x, p.y, pixelSize, pixelSize);
+          }
+        }
+      }
+
+      if (progress < 1) {
+        onSetRaf(requestAnimationFrame(step));
+      } else {
+        pctx.clearRect(0, 0, cw, ch);
+        textEl.classList.remove('is-morphing');
+        onSetRaf(null);
+      }
+    }
+
+    onSetRaf(requestAnimationFrame(step));
+  }
+
+  function applyCopyState(newState, animate = true) {
+    if (newState === activeCopyState && animate) return;
+    const prevCopy = COPY_STATES[activeCopyState];
+    const nextCopy = COPY_STATES[newState];
+    activeCopyState = newState;
+
+    if (scrollCueEl) {
+      scrollCueEl.textContent = nextCopy.scrollCue;
+    }
+
+    if (heroMorphRaf) {
+      cancelAnimationFrame(heroMorphRaf);
+      heroMorphRaf = null;
+    }
+    if (footerMorphRaf) {
+      cancelAnimationFrame(footerMorphRaf);
+      footerMorphRaf = null;
+    }
+
+    if (!animate) {
+      heroHeadlineEl.classList.remove('is-morphing');
+      footerCopyEl.classList.remove('is-morphing');
+      heroHeadlineEl.innerHTML = nextCopy.headline.map((l) => `<span>${l}</span>`).join('');
+      footerCopyEl.innerHTML = nextCopy.footer.map((l) => `<p>${l}</p>`).join('');
+      const hctx = heroPixelCanvas.getContext('2d');
+      const fctx = footerPixelCanvas.getContext('2d');
+      hctx.clearRect(0, 0, heroPixelCanvas.width, heroPixelCanvas.height);
+      fctx.clearRect(0, 0, footerPixelCanvas.width, footerPixelCanvas.height);
+      return;
+    }
+
+    runPixelMorph({
+      textEl: heroHeadlineEl,
+      overlayCanvas: heroPixelCanvas,
+      fromLines: prevCopy.headline,
+      toLines: nextCopy.headline,
+      pixelSize: Math.max(3, Math.round(Math.min(5, width * 0.0038))),
+      durationMs: 720,
+      textColor: '#F1F2F1',
+      tagType: 'span',
+      onSetRaf: (id) => { heroMorphRaf = id; }
+    });
+
+    runPixelMorph({
+      textEl: footerCopyEl,
+      overlayCanvas: footerPixelCanvas,
+      fromLines: prevCopy.footer,
+      toLines: nextCopy.footer,
+      pixelSize: 2,
+      durationMs: 640,
+      textColor: '#D6DAD6',
+      tagType: 'p',
+      onSetRaf: (id) => { footerMorphRaf = id; }
+    });
+  }
+
+  // =========================================================================
+  // Canvas & Cellular Colony Engine
+  // =========================================================================
   function resizeCanvas() {
     const rect = stageEl.getBoundingClientRect();
     width = rect.width;
@@ -79,7 +330,6 @@ document.addEventListener('DOMContentLoaded', () => {
     canvas.height = Math.round(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    // Scale cell size proportionally to match 26x25px at 1024px wide
     cellSize = Math.max(18, Math.min(32, Math.round(width * 0.025)));
 
     positionCellTag();
@@ -93,24 +343,24 @@ document.addEventListener('DOMContentLoaded', () => {
     cellTagEl.style.top = `${anchor.y}px`;
   }
 
-  function resetSimulation() {
+  function resetSimulation(animateCopy = false) {
     stopAuto();
     tick = 0;
     currentStageIdx = 0;
     colonies = [];
     occupied.clear();
 
-    // Seed initial Colony C01 at grid (0, 0) relative to anchor
     const c1 = {
       id: 1,
       originX: 0,
       originY: 0,
       cells: new Map()
     };
-    c1.cells.set('0,0', { gx: 0, gy: 0, age: 0 });
+    c1.cells.set('0,0', { gx: 0, gy: 0, age: 0, mutant: false });
     occupied.add('0,0');
     colonies.push(c1);
 
+    applyCopyState(0, animateCopy);
     updateTelemetry();
     render();
   }
@@ -122,11 +372,17 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function computeStageFromCells(total) {
-    if (total <= 1) return 0;
-    if (total < 24) return 1;
-    if (total < 75) return 2;
-    if (total < 190) return 3;
+    if (total < INCUBATE_THRESHOLD) return 0;
+    if (total < STARVE_THRESHOLD) return 1;
+    if (total < 480) return 2;
+    if (total < 660) return 3;
     return 4;
+  }
+
+  function getCopyStateForCells(total) {
+    if (total >= STARVE_THRESHOLD) return 2;
+    if (total >= INCUBATE_THRESHOLD) return 1;
+    return 0;
   }
 
   function updateTelemetry() {
@@ -144,19 +400,32 @@ document.addEventListener('DOMContentLoaded', () => {
       cellCountTagEl.textContent = String(colonies[0].cells.size);
     }
 
+    // Switch cell tag color to dark when green colony covers the tag area
+    if (cellTagEl) {
+      cellTagEl.classList.toggle('over-green', occupied.has('1,0') || occupied.has('2,0'));
+    }
+
+    // Cumulative stage dots (squares 0..currentStageIdx filled white)
     stageDotBtns.forEach((btn, idx) => {
-      btn.classList.toggle('is-active', idx === currentStageIdx);
+      btn.classList.toggle('is-active', idx <= currentStageIdx);
     });
+
+    // Trigger pixel-by-pixel text morph when crossing 0202 or 0300 cells
+    const desiredCopyState = getCopyStateForCells(totalCells);
+    if (desiredCopyState !== activeCopyState) {
+      applyCopyState(desiredCopyState, true);
+    }
   }
 
   const DIRS = [
-    [1, 0], [-1, 0], [0, 1], [0, -1],
-    [1, 1], [-1, -1], [1, -1], [-1, 1]
+    [1, 0], [-1, 0], [0, 1], [0, -1]
   ];
 
-  function growStep(steps = 1) {
+  function growStep(steps = 1, maxCap = 760) {
     for (let s = 0; s < steps; s++) {
+      if (getTotalCells() >= maxCap) break;
       tick += 1;
+
       for (const col of colonies) {
         const frontier = [];
         for (const cell of col.cells.values()) {
@@ -170,14 +439,36 @@ document.addEventListener('DOMContentLoaded', () => {
             }
           }
         }
-        if (frontier.length > 0 && getTotalCells() < 600) {
-          // Organic growth: pick 1-3 frontier positions
-          const picks = Math.min(frontier.length, Math.max(1, Math.floor(col.cells.size * 0.12) + 1));
+
+        // Introduce subtle starved dark interior pockets once colony approaches 0300 cells
+        if (col.cells.size >= 260) {
+          let starvedCount = 0;
+          for (const c of col.cells.values()) {
+            if (c.starved) starvedCount++;
+          }
+          const maxStarved = Math.min(12, Math.floor((col.cells.size - 240) / 14));
+          if (starvedCount < maxStarved) {
+            const candidates = Array.from(col.cells.values()).filter(
+              (c) => !c.starved && !c.mutant && (Math.abs(c.gx) > 1 || Math.abs(c.gy) > 1) && c.age > 8
+            );
+            if (candidates.length > 0) {
+              const pick = candidates[Math.floor(Math.random() * candidates.length)];
+              pick.starved = true;
+            }
+          }
+        }
+
+        if (frontier.length > 0 && getTotalCells() < maxCap) {
+          const remaining = maxCap - getTotalCells();
+          const basePicks = Math.max(2, Math.min(7, Math.floor(col.cells.size * 0.08) + 2));
+          const picks = Math.min(remaining, frontier.length, basePicks);
+
           for (let p = 0; p < picks; p++) {
             const chosen = frontier[Math.floor(Math.random() * frontier.length)];
             if (!occupied.has(chosen.key)) {
               occupied.add(chosen.key);
-              col.cells.set(chosen.key, { gx: chosen.gx, gy: chosen.gy, age: 0 });
+              const isMutant = col.cells.size > 30 && Math.random() < 0.018;
+              col.cells.set(chosen.key, { gx: chosen.gx, gy: chosen.gy, age: 0, mutant: isMutant, starved: false });
             }
           }
         }
@@ -210,13 +501,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const target = STAGES[stageIdx].targetCells;
     const current = getTotalCells();
     if (target === 1) {
-      resetSimulation();
+      resetSimulation(activeCopyState !== 0);
       return;
     }
     if (target > current) {
       let guard = 0;
-      while (getTotalCells() < target && guard < 180) {
-        growStep(1);
+      while (getTotalCells() < target && guard < 400) {
+        growStep(1, target);
         guard++;
       }
     } else if (target < current) {
@@ -224,46 +515,72 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  function drawOrganicCell(cx, cy, size, isSingleRoot) {
+  function drawCornerReticle(cx, cy, size) {
     const half = size / 2;
     const x = cx - half;
     const y = cy - half;
+    const arm = Math.max(4, Math.round(size * 0.24));
 
-    ctx.fillStyle = '#00FD2D';
-
-    if (isSingleRoot) {
-      // Exact organic-square silhouette matching the single bright green cell in reference
-      const r = Math.max(2, size * 0.08);
-      ctx.beginPath();
-      ctx.moveTo(x + r, y);
-      ctx.lineTo(x + size - r, y);
-      ctx.quadraticCurveTo(x + size, y, x + size, y + r);
-      ctx.lineTo(x + size, y + size - r);
-      ctx.quadraticCurveTo(x + size, y + size, x + size - r, y + size);
-      ctx.lineTo(x + r, y + size);
-      ctx.quadraticCurveTo(x, y + size, x, y + size - r);
-      ctx.lineTo(x, y + r);
-      ctx.quadraticCurveTo(x, y, x + r, y);
-      ctx.closePath();
-      ctx.fill();
-    } else {
-      const gap = 1.5;
-      const s = size - gap;
-      ctx.fillRect(x + gap / 2, y + gap / 2, s, s);
-    }
+    ctx.strokeStyle = '#0D0E0D';
+    ctx.lineWidth = 1.25;
+    ctx.beginPath();
+    // Top-left
+    ctx.moveTo(x, y + arm); ctx.lineTo(x, y); ctx.lineTo(x + arm, y);
+    // Top-right
+    ctx.moveTo(x + size - arm, y); ctx.lineTo(x + size, y); ctx.lineTo(x + size, y + arm);
+    // Bottom-right
+    ctx.moveTo(x + size, y + size - arm); ctx.lineTo(x + size, y + size); ctx.lineTo(x + size - arm, y + size);
+    // Bottom-left
+    ctx.moveTo(x + arm, y + size); ctx.lineTo(x, y + size); ctx.lineTo(x, y + size - arm);
+    ctx.stroke();
   }
 
   function render() {
     ctx.clearRect(0, 0, width, height);
     const anchor = getAnchorPixel();
-    const isInitialSingle = getTotalCells() === 1 && colonies.length === 1;
+    const total = getTotalCells();
+    const isInitialSingle = total === 1 && colonies.length === 1;
 
     for (const col of colonies) {
       for (const cell of col.cells.values()) {
         const px = anchor.x + cell.gx * cellSize;
         const py = anchor.y + cell.gy * cellSize;
-        drawOrganicCell(px, py, cellSize, isInitialSingle);
+        const half = cellSize / 2;
+
+        if (cell.starved) {
+          ctx.fillStyle = '#1D201D';
+        } else if (cell.mutant) {
+          ctx.fillStyle = '#6254FF';
+        } else {
+          ctx.fillStyle = '#00FD2D';
+        }
+
+        if (isInitialSingle) {
+          const r = Math.max(2, cellSize * 0.08);
+          const x = px - half;
+          const y = py - half;
+          ctx.beginPath();
+          ctx.moveTo(x + r, y);
+          ctx.lineTo(x + cellSize - r, y);
+          ctx.quadraticCurveTo(x + cellSize, y, x + cellSize, y + r);
+          ctx.lineTo(x + cellSize, y + cellSize - r);
+          ctx.quadraticCurveTo(x + cellSize, y + cellSize, x + cellSize - r, y + cellSize);
+          ctx.lineTo(x + r, y + cellSize);
+          ctx.quadraticCurveTo(x, y + cellSize, x, y + cellSize - r);
+          ctx.lineTo(x, y + r);
+          ctx.quadraticCurveTo(x, y, x + r, y);
+          ctx.closePath();
+          ctx.fill();
+        } else {
+          // Seamless fused colony blocks (+0.5px overlap prevents hairline anti-alias seams)
+          ctx.fillRect(px - half, py - half, cellSize + 0.5, cellSize + 0.5);
+        }
       }
+    }
+
+    // Draw subtle dark origin bracket around C01 once colony expands
+    if (total > 8) {
+      drawCornerReticle(anchor.x, anchor.y, cellSize);
     }
   }
 
@@ -274,12 +591,20 @@ document.addEventListener('DOMContentLoaded', () => {
     btnAuto.classList.add('is-running');
     btnAuto.setAttribute('aria-pressed', 'true');
     autoInterval = setInterval(() => {
-      if (getTotalCells() >= 340) {
+      const current = getTotalCells();
+      if (current >= 700) {
         stopAuto();
         return;
       }
-      growStep(1);
-    }, 240);
+      // Snap cleanly on exact 0202 and 0300 cell thresholds
+      if (current < INCUBATE_THRESHOLD) {
+        growStep(1, INCUBATE_THRESHOLD);
+      } else if (current < STARVE_THRESHOLD) {
+        growStep(1, STARVE_THRESHOLD);
+      } else {
+        growStep(1, 660);
+      }
+    }, 110);
   }
 
   function stopAuto() {
@@ -306,12 +631,19 @@ document.addEventListener('DOMContentLoaded', () => {
     if (applyModal.classList.contains('is-open') || codeModal.classList.contains('is-open')) return;
     if (wheelCooldown) return;
     wheelCooldown = true;
-    setTimeout(() => { wheelCooldown = false; }, 75);
+    setTimeout(() => { wheelCooldown = false; }, 55);
 
+    const current = getTotalCells();
     if (e.deltaY > 0) {
-      growStep(1);
-    } else if (e.deltaY < 0 && getTotalCells() > 1) {
-      shrinkToTarget(Math.max(1, getTotalCells() - 4));
+      if (current < INCUBATE_THRESHOLD) {
+        growStep(3, INCUBATE_THRESHOLD);
+      } else if (current < STARVE_THRESHOLD) {
+        growStep(3, STARVE_THRESHOLD);
+      } else {
+        growStep(3, 660);
+      }
+    } else if (e.deltaY < 0 && current > 1) {
+      shrinkToTarget(Math.max(1, current - 14));
     }
   }, { passive: true });
 
@@ -327,7 +659,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const key = `${gx},${gy}`;
 
     if (occupied.has(key)) {
-      growStep(1);
+      growStep(2);
       return;
     }
 
@@ -337,7 +669,7 @@ document.addEventListener('DOMContentLoaded', () => {
       originY: gy,
       cells: new Map()
     };
-    newCol.cells.set(key, { gx, gy, age: 0 });
+    newCol.cells.set(key, { gx, gy, age: 0, mutant: false });
     occupied.add(key);
     colonies.push(newCol);
     tick += 1;
@@ -356,7 +688,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // --- Home / Reset ---
   function handleReset(e) {
     if (e) e.preventDefault();
-    resetSimulation();
+    resetSimulation(activeCopyState !== 0);
   }
 
   btnHome.addEventListener('click', handleReset);
@@ -421,5 +753,5 @@ document.addEventListener('DOMContentLoaded', () => {
   // Initialize
   window.addEventListener('resize', resizeCanvas);
   resizeCanvas();
-  resetSimulation();
+  resetSimulation(false);
 });

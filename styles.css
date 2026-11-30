@@ -330,6 +330,7 @@ html, body {
   z-index: 15;
   pointer-events: none;
   max-width: 56vw;
+  mix-blend-mode: difference;
 }
 
 .hero-headline {
@@ -340,10 +341,25 @@ html, body {
   letter-spacing: -0.042em;
   color: var(--text-bright);
   margin: 0;
+  transition: opacity 0.04s linear;
+}
+
+.hero-headline.is-morphing {
+  opacity: 0;
 }
 
 .hero-headline span {
   display: block;
+}
+
+/* Pixel-by-pixel morph overlay canvas */
+.pixel-text-canvas {
+  position: absolute;
+  top: -12px;
+  left: -8px;
+  pointer-events: none;
+  z-index: 5;
+  image-rendering: pixelated;
 }
 
 /* ==========================================================================
@@ -364,6 +380,12 @@ html, body {
   color: var(--text-dim);
   letter-spacing: 0.05em;
   font-variant-numeric: tabular-nums;
+  transition: color 0.2s ease;
+}
+
+.cell-tag.over-green {
+  color: #0D0E0D;
+  font-weight: 500;
 }
 
 /* ==========================================================================
@@ -416,6 +438,7 @@ html, body {
 }
 
 .footer-left {
+  position: relative;
   font-family: var(--font-sans);
   font-size: clamp(12px, 1.1vw, 16px);
   font-weight: 400;
@@ -423,6 +446,14 @@ html, body {
   letter-spacing: -0.015em;
   color: var(--text-main);
   pointer-events: auto;
+}
+
+.footer-copy {
+  transition: opacity 0.04s linear;
+}
+
+.footer-copy.is-morphing {
+  opacity: 0;
 }
 
 .footer-center {

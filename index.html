@@ -80,12 +80,13 @@
       </div>
 
       <!-- Hero Display Headline -->
-      <section class="hero-block" aria-label="Introduction">
-        <h1 class="hero-headline">
+      <section class="hero-block" id="heroBlock" aria-label="Introduction">
+        <h1 class="hero-headline" id="heroHeadline">
           <span>Everything big</span>
           <span>started as</span>
           <span>one cell.</span>
         </h1>
+        <canvas class="pixel-text-canvas" id="heroPixelCanvas" aria-hidden="true"></canvas>
       </section>
 
       <!-- Initial Cell Label (positioned beside the green cell) -->
@@ -98,17 +99,20 @@
       <!-- Far-Right Vertical Step Indicator (5 squares) -->
       <aside class="stage-dots" id="stageDots" aria-label="Residency Stages">
         <button type="button" class="stage-sq is-active" data-stage="0" aria-label="Stage 1: Inoculate"></button>
-        <button type="button" class="stage-sq" data-stage="1" aria-label="Stage 2: Divide"></button>
-        <button type="button" class="stage-sq" data-stage="2" aria-label="Stage 3: Cluster"></button>
+        <button type="button" class="stage-sq" data-stage="1" aria-label="Stage 2: Incubate (202 cells)"></button>
+        <button type="button" class="stage-sq" data-stage="2" aria-label="Stage 3: Starve (300 cells)"></button>
         <button type="button" class="stage-sq" data-stage="3" aria-label="Stage 4: Branch"></button>
         <button type="button" class="stage-sq" data-stage="4" aria-label="Stage 5: Bloom"></button>
       </aside>
 
       <!-- Bottom Anchor Row -->
       <footer class="agar-footer">
-        <div class="footer-left">
-          <p>Agar is a residency for slow ideas.</p>
-          <p>Scroll, and watch one grow.</p>
+        <div class="footer-left" id="footerLeft">
+          <div class="footer-copy" id="footerCopy">
+            <p>Agar is a residency for slow ideas.</p>
+            <p>Scroll, and watch one grow.</p>
+          </div>
+          <canvas class="pixel-text-canvas" id="footerPixelCanvas" aria-hidden="true"></canvas>
         </div>
 
         <div class="footer-center">
@@ -128,7 +132,7 @@
         </div>
 
         <div class="footer-right">
-          <span class="scroll-cue">SCROLL</span>
+          <span class="scroll-cue" id="scrollCue">SCROLL</span>
           <span class="season-label">Spring 2027</span>
         </div>
       </footer>
