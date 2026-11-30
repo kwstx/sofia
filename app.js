@@ -1683,11 +1683,137 @@ document.addEventListener('DOMContentLoaded', () => {
     resizeTryPlate();
   }
 
+  // --- 05 — Apply Section Inverted Colony Canvas + Inline Form ---
+  function initApplySection() {
+    const inlineForm = document.getElementById('applyInlineForm');
+    if (inlineForm) {
+      inlineForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        inlineForm.reset();
+        showToast('APPLICATION RECEIVED · SPRING 2027');
+      });
+    }
+
+    const aCanvas = document.getElementById('applyColonyCanvas');
+    if (!aCanvas) return;
+    const aCtx = aCanvas.getContext('2d');
+
+    // Exact inverted colony silhouettes matching the 05 — APPLY artwork
+    // 'B' = deep black #0D0E0D, 'M' = emerald shadow #00CC24, '.' = neon green bg
+    const MAP = [
+      '..B....B.BBBBBBBBBB..',
+      '.BBBBBBBBBBBMMPBBBB..',
+      '.BBBBBBBBBBMMMMMMMB..',
+      '.BBMBBBBBBMMPMMMMMB..',
+      '.BBBBM.M..MBBMMMM....',
+      '.BBMM..MM.MMBBBBM....',
+      '.MMMM..MMMMBBBBBB....',
+      '.B.....MMMMBBBBBB....',
+      '.BM......MMBBBB......',
+      '.BBM.....BBBBBB......',
+      '.BBBB....BBBB........',
+      '.B........B..........',
+      '.....................',
+      '.....................',
+      '.....B...............',
+      '......BB..M..........',
+      '.......BBBB..BBBB....',
+      '........BBBBBBBB.....'
+    ];
+
+    const ROWS = MAP.length;
+    const COLS = MAP[0].length;
+    let aw = 0;
+    let ah = 0;
+    let adpr = window.devicePixelRatio || 1;
+
+    function drawApplyReticle(x, y, size) {
+      const arm = Math.max(4, Math.round(size * 0.28));
+      aCtx.strokeStyle = '#0D0E0D';
+      aCtx.lineWidth = 1.1;
+      aCtx.beginPath();
+      aCtx.moveTo(x, y + arm); aCtx.lineTo(x, y); aCtx.lineTo(x + arm, y);
+      aCtx.moveTo(x + size - arm, y); aCtx.lineTo(x + size, y); aCtx.lineTo(x + size, y + arm);
+      aCtx.moveTo(x + size, y + size - arm); aCtx.lineTo(x + size, y + size); aCtx.lineTo(x + size - arm, y + size);
+      aCtx.moveTo(x + arm, y + size); aCtx.lineTo(x, y + size); aCtx.lineTo(x, y + size - arm);
+      aCtx.stroke();
+    }
+
+    function renderApplyColony() {
+      if (!aw || !ah) return;
+      aCtx.clearRect(0, 0, aw, ah);
+
+      const cw = aw / COLS;
+      const ch = ah / ROWS;
+
+      for (let r = 0; r < ROWS; r++) {
+        const row = MAP[r];
+        for (let c = 0; c < COLS; c++) {
+          const chCode = row[c];
+          if (chCode === 'B') {
+            aCtx.fillStyle = '#0D0E0D';
+            aCtx.fillRect(c * cw, r * ch, cw + 0.6, ch + 0.6);
+          } else if (chCode === 'M') {
+            aCtx.fillStyle = '#00CC24';
+            aCtx.fillRect(c * cw, r * ch, cw + 0.6, ch + 0.6);
+          }
+        }
+      }
+
+      // Reticles & labels: C01 · 79 and C02 · 43
+      const fontPx = Math.max(9, Math.round(cw * 0.34));
+      aCtx.font = `500 ${fontPx}px "IBM Plex Mono", monospace`;
+      aCtx.fillStyle = '#0D0E0D';
+      aCtx.textBaseline = 'middle';
+      aCtx.textAlign = 'left';
+
+      // C01 · 79
+      drawApplyReticle(5 * cw, 5 * ch, Math.min(cw, ch));
+      aCtx.fillText('C01 · 79', 6.25 * cw, 5.5 * ch);
+
+      // C02 · 43
+      drawApplyReticle(15 * cw, 16 * ch, Math.min(cw, ch));
+      aCtx.fillText('C02 · 43', 16.25 * cw, 16.5 * ch);
+    }
+
+    function resizeApplyColony() {
+      const rect = aCanvas.getBoundingClientRect();
+      aw = rect.width;
+      ah = rect.height;
+      adpr = window.devicePixelRatio || 1;
+      aCanvas.width = Math.round(aw * adpr);
+      aCanvas.height = Math.round(ah * adpr);
+      aCtx.setTransform(adpr, 0, 0, adpr, 0, 0);
+      renderApplyColony();
+    }
+
+    window.addEventListener('resize', resizeApplyColony);
+    resizeApplyColony();
+  }
+
+  // --- 06 — Questions (FAQ Accordion) ---
+  function initFaqAccordion() {
+    const items = document.querySelectorAll('.faq-item');
+    items.forEach((item) => {
+      const btn = item.querySelector('.faq-trigger');
+      const panel = item.querySelector('.faq-panel');
+      if (!btn || !panel) return;
+      btn.addEventListener('click', () => {
+        const willOpen = !item.classList.contains('is-open');
+        item.classList.toggle('is-open', willOpen);
+        btn.setAttribute('aria-expanded', String(willOpen));
+        panel.hidden = !willOpen;
+      });
+    });
+  }
+
   // Initialize
   renderStatMatrices();
   renderStageSprites();
   renderResidentPlates();
   initTryPlate();
+  initApplySection();
+  initFaqAccordion();
   window.addEventListener('resize', resizeCanvas);
   resizeCanvas();
   resetSimulation(false);

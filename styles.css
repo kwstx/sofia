@@ -1298,6 +1298,308 @@ html, body {
 }
 
 /* ==========================================================================
+   05 — Apply Section (Neon Green Finale)
+   ========================================================================== */
+.apply-page {
+  width: 100%;
+  min-height: calc(100vh - var(--header-h));
+  background-color: var(--green);
+  color: #0D0E0D;
+  scroll-margin-top: var(--header-h);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(56px, 9.5vh, 110px) 7.3% clamp(22px, 3.2vh, 36px);
+}
+
+.apply-colony-canvas {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 47%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.apply-content {
+  position: relative;
+  z-index: 5;
+  max-width: 48vw;
+}
+
+.apply-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: clamp(9.5px, 0.72vw, 11px);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(13, 14, 13, 0.72);
+  line-height: 1;
+  user-select: none;
+}
+
+.apply-dash {
+  color: rgba(13, 14, 13, 0.6);
+}
+
+.apply-heading {
+  margin-top: clamp(22px, 3vh, 36px);
+  font-family: var(--font-sans);
+  font-size: clamp(38px, 4.75vw, 76px);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  color: #0D0E0D;
+}
+
+.apply-heading span {
+  display: block;
+}
+
+.apply-copy {
+  margin-top: clamp(22px, 3vh, 34px);
+  font-family: var(--font-sans);
+  font-size: clamp(12px, 1.02vw, 15.5px);
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  color: #0D0E0D;
+}
+
+.apply-inline-form {
+  margin-top: clamp(20px, 2.8vh, 32px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.apply-email-input {
+  width: clamp(220px, 27.5vw, 410px);
+  height: clamp(38px, 4.8vh, 46px);
+  border-radius: 9999px;
+  background-color: transparent;
+  border: 1px solid #0D0E0D;
+  padding: 0 20px;
+  font-family: var(--font-sans);
+  font-size: clamp(12px, 0.95vw, 14px);
+  color: #0D0E0D;
+  outline: none;
+  transition: background-color 0.15s ease;
+}
+
+.apply-email-input::placeholder {
+  color: rgba(13, 14, 13, 0.58);
+}
+
+.apply-email-input:focus {
+  background-color: rgba(13, 14, 13, 0.05);
+}
+
+.apply-inline-btn {
+  height: clamp(38px, 4.8vh, 46px);
+  padding: 0 clamp(22px, 2.2vw, 32px);
+  border-radius: 9999px;
+  background-color: #0D0E0D;
+  border: 1px solid #0D0E0D;
+  color: var(--green);
+  font-family: var(--font-sans);
+  font-size: clamp(12px, 0.95vw, 14px);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition: transform 0.12s ease, opacity 0.15s ease;
+}
+
+.apply-inline-btn:hover {
+  opacity: 0.9;
+}
+
+.apply-inline-btn:active {
+  transform: scale(0.97);
+}
+
+/* ==========================================================================
+   06 — Questions (FAQ Accordion)
+   ========================================================================== */
+.questions-page {
+  width: 100%;
+  background-color: var(--bg);
+  scroll-margin-top: var(--header-h);
+  padding-top: clamp(72px, 12vh, 130px);
+  padding-bottom: clamp(88px, 14vh, 154px);
+  border-bottom: 1px solid #181A18;
+}
+
+.questions-inner {
+  width: 100%;
+  position: relative;
+}
+
+.questions-meta {
+  position: absolute;
+  left: 7.3%;
+  top: 2px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: clamp(9.5px, 0.72vw, 11px);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  line-height: 1;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.questions-dash {
+  color: var(--text-dim);
+}
+
+.faq-list {
+  margin-left: 30.3%;
+  width: 56.5%;
+  border-top: 1px solid #1C1F1C;
+}
+
+.faq-item {
+  border-bottom: 1px solid #1C1F1C;
+}
+
+.faq-trigger {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: clamp(18px, 2.05vw, 26px) 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  cursor: pointer;
+  text-align: left;
+  color: var(--text-bright);
+  transition: opacity 0.15s ease;
+}
+
+.faq-trigger:hover {
+  opacity: 0.85;
+}
+
+.faq-question {
+  font-family: var(--font-sans);
+  font-size: clamp(16px, 1.38vw, 22px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: var(--text-bright);
+}
+
+.faq-plus {
+  font-family: var(--font-mono);
+  font-size: clamp(14px, 1.1vw, 17px);
+  font-weight: 400;
+  line-height: 1;
+  color: var(--text-dim);
+  flex-shrink: 0;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.faq-item.is-open .faq-plus {
+  transform: rotate(45deg);
+  color: var(--green);
+}
+
+.faq-panel {
+  padding-bottom: clamp(18px, 2vw, 24px);
+}
+
+.faq-answer {
+  font-family: var(--font-sans);
+  font-size: clamp(12.5px, 1vw, 15px);
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: -0.01em;
+  color: var(--text-muted);
+  max-width: 60ch;
+}
+
+/* ==========================================================================
+   Site Footer (Monumental Agar. Wordmark)
+   ========================================================================== */
+.site-footer {
+  width: 100%;
+  background-color: var(--bg);
+  padding: clamp(52px, 7.5vh, 96px) 7.3% clamp(20px, 2.8vh, 34px);
+  overflow: hidden;
+}
+
+.site-footer-wordmark {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: baseline;
+  font-family: var(--font-sans);
+  font-size: clamp(88px, 21.6vw, 340px);
+  font-weight: 600;
+  line-height: 0.82;
+  letter-spacing: -0.052em;
+  color: var(--text-bright);
+  user-select: none;
+  margin-bottom: clamp(10px, 1.4vw, 22px);
+}
+
+.footer-agar-dot {
+  display: inline-block;
+  width: 0.195em;
+  height: 0.195em;
+  background-color: var(--green);
+  margin-left: 0.03em;
+  border-radius: 0;
+  flex-shrink: 0;
+}
+
+.site-footer-bar {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  border-top: 1px solid #1C1F1C;
+  padding-top: clamp(14px, 1.5vw, 22px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-family: var(--font-mono);
+  font-size: clamp(9px, 0.68vw, 10.5px);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.site-footer-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.site-footer-links a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.site-footer-links a:hover {
+  color: var(--text-bright);
+}
+
+/* ==========================================================================
    Responsive Adjustments
    ========================================================================== */
 @media (max-width: 780px) {
@@ -1437,5 +1739,50 @@ html, body {
     margin: 0 22px;
     width: calc(100% - 44px);
     aspect-ratio: 32 / 18;
+  }
+
+  .apply-page {
+    padding: 48px 22px 28px;
+  }
+
+  .apply-content {
+    max-width: 100%;
+  }
+
+  .apply-colony-canvas {
+    opacity: 0.25;
+    width: 100%;
+  }
+
+  .apply-inline-form {
+    flex-wrap: wrap;
+  }
+
+  .apply-email-input {
+    width: 100%;
+  }
+
+  .questions-inner {
+    padding: 0 22px;
+  }
+
+  .questions-meta {
+    position: static;
+    margin-bottom: 24px;
+  }
+
+  .faq-list {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .site-footer {
+    padding: 44px 22px 24px;
+  }
+
+  .site-footer-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
   }
 }
