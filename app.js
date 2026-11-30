@@ -896,7 +896,119 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 3200);
   }
 
+  // --- Pixel-Matrix Stat Digits (12, 40, 01, 00) ---
+  function renderStatMatrices() {
+    const STAT_BITMAPS = {
+      '12': [
+        [
+          '..G..',
+          '.GG..',
+          '..G..',
+          '..G..',
+          '..P..',
+          '..G..',
+          '.GGG.'
+        ],
+        [
+          '.GGG.',
+          'G...G',
+          '....G',
+          '..GG.',
+          '.G...',
+          'G....',
+          'GGGGG'
+        ]
+      ],
+      '40': [
+        [
+          '...G.',
+          '..GG.',
+          '.P.G.',
+          'G..G.',
+          'GGGGG',
+          '...G.',
+          '...G.'
+        ],
+        [
+          '.GGG.',
+          'G...G',
+          'G..GG',
+          'G.G.G',
+          'GG..G',
+          'G...G',
+          '.GGG.'
+        ]
+      ],
+      '01': [
+        [
+          '.GGG.',
+          'G...G',
+          'G..GG',
+          'G.G.G',
+          'GG..G',
+          'G...G',
+          '.GGG.'
+        ],
+        [
+          '..G..',
+          '.GG..',
+          '..G..',
+          '..G..',
+          '..G..',
+          '..P..',
+          '.GGG.'
+        ]
+      ],
+      '00': [
+        [
+          '.GGG.',
+          'G...G',
+          'G..GG',
+          'G.G.G',
+          'GG..G',
+          'G...G',
+          '.GGG.'
+        ],
+        [
+          '.GGG.',
+          'G...G',
+          'G..PG',
+          'G.G.G',
+          'GG..G',
+          'G...G',
+          '.GGG.'
+        ]
+      ]
+    };
+
+    document.querySelectorAll('.stat-matrix[data-stat]').forEach((container) => {
+      const key = container.getAttribute('data-stat');
+      const digits = STAT_BITMAPS[key];
+      if (!digits) return;
+      container.innerHTML = '';
+      digits.forEach((rows) => {
+        const digitEl = document.createElement('div');
+        digitEl.className = 'px-digit';
+        digitEl.setAttribute('aria-hidden', 'true');
+        rows.forEach((row) => {
+          for (let c = 0; c < row.length; c++) {
+            const ch = row[c];
+            const cell = document.createElement('span');
+            cell.className = ch === 'G'
+              ? 'px-cell is-on'
+              : ch === 'P'
+                ? 'px-cell is-mutant'
+                : 'px-cell';
+            digitEl.appendChild(cell);
+          }
+        });
+        container.appendChild(digitEl);
+      });
+    });
+  }
+
   // Initialize
+  renderStatMatrices();
   window.addEventListener('resize', resizeCanvas);
   resizeCanvas();
   resetSimulation(false);

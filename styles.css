@@ -740,13 +740,11 @@ html, body {
    ========================================================================== */
 .residency-page {
   width: 100%;
-  min-height: calc(100vh - var(--header-h));
   scroll-margin-top: var(--header-h);
   background-color: var(--bg);
   position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
   padding-top: clamp(72px, 11.5vh, 128px);
 }
 
@@ -806,11 +804,91 @@ html, body {
   font-weight: 500;
 }
 
-.residency-divider {
-  width: calc(100% - clamp(48px, 10vw, 144px));
-  height: 1px;
-  background-color: var(--border);
-  margin: 0 auto 2px;
+/* ==========================================================================
+   Key Figures Section (12 / 40 / 01 / 00 Pixel-Matrix Grid)
+   ========================================================================== */
+.stats-page {
+  width: 100%;
+  background-color: var(--bg);
+  scroll-margin-top: var(--header-h);
+  padding: 0 clamp(24px, 5.2vw, 76px) clamp(88px, 14vh, 148px);
+  border-bottom: 1px solid #181A18;
+}
+
+.stats-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid #1C1F1C;
+}
+
+.stat-col {
+  padding: clamp(24px, 3.2vw, 40px) clamp(16px, 2vw, 28px) clamp(12px, 1.5vw, 22px) clamp(20px, 2.2vw, 34px);
+  border-right: 1px solid #1C1F1C;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.stat-col:first-child {
+  padding-left: clamp(16px, 2.1vw, 32px);
+}
+
+.stat-col:last-child {
+  border-right: none;
+}
+
+.stat-matrix {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(12px, 1.15vw, 18px);
+  margin-bottom: clamp(18px, 2.1vw, 28px);
+  user-select: none;
+}
+
+.px-digit {
+  display: grid;
+  grid-template-columns: repeat(5, clamp(10px, 1.05vw, 17px));
+  grid-template-rows: repeat(7, clamp(10px, 1.05vw, 17px));
+  gap: 0;
+}
+
+.px-cell {
+  width: 100%;
+  height: 100%;
+  background-color: #111311;
+  box-shadow: inset 0 0 0 0.5px #0D0E0D;
+}
+
+.px-cell.is-on {
+  background-color: var(--green);
+  box-shadow: none;
+}
+
+.px-cell.is-mutant {
+  background-color: #6254FF;
+  box-shadow: none;
+}
+
+.stat-title {
+  font-family: var(--font-sans);
+  font-size: clamp(14px, 1.12vw, 17px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: var(--text-bright);
+  margin: 0 0 6px;
+}
+
+.stat-sub {
+  font-family: var(--font-mono);
+  font-size: clamp(9px, 0.68vw, 10.5px);
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  margin: 0;
 }
 
 /* ==========================================================================
@@ -852,5 +930,17 @@ html, body {
 
   .desktop-br {
     display: none;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .stat-col:nth-child(2n) {
+    border-right: none;
+  }
+
+  .stat-col:nth-child(n + 3) {
+    border-top: 1px solid #1C1F1C;
   }
 }
