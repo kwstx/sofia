@@ -52,39 +52,39 @@ document.addEventListener('DOMContentLoaded', () => {
     { code: '02', name: 'MATCH', targetCells: 202 },
     { code: '03', name: 'EXECUTE', targetCells: 300 },
     { code: '04', name: 'DELIVER', targetCells: 465 },
-    { code: '05', name: 'HUMAN', targetCells: 656 }
+    { code: '05', name: 'SOFIA', targetCells: 656 }
   ];
 
   const COPY_STATES = {
     0: {
-      headline: ['Let your', 'AI agent', 'hire humans.'],
-      footer: ['Give AI agents access to people who can get things done in the real world.', 'Your agent requests. HUMAN matches. People execute.'],
+      headline: ['AI can think,', 'plan and', 'automate.'],
+      footer: ['AI can think, plan and automate, but the world still needs people.', 'From physical tasks to human judgment, Sofia bridges the gap.'],
       scrollCue: 'SCROLL',
-      seasonLabel: 'Start building · Explore how it works'
+      seasonLabel: 'Start building'
     },
     1: {
-      headline: ['AI can do', 'a lot on', 'its own.'],
-      footer: ['But some things require a human. A physical presence. A conversation.', 'A specialist skill. A real-world decision.'],
+      headline: ['But the world', 'still needs', 'people.'],
+      footer: ['From physical tasks to human judgment,', 'software alone cannot provide everything.'],
       scrollCue: 'KEEP SCROLLING',
-      seasonLabel: 'Start building · Explore how it works'
+      seasonLabel: 'Start building'
     },
     2: {
-      headline: ['Give your agent', 'access to the', 'human world.'],
-      footer: ['HUMAN connects AI agents with people who can execute tasks,', 'deliver results and extend what software can do.'],
+      headline: ['From physical', 'tasks to human', 'judgment.'],
+      footer: ['Sofia gives AI agents access to the skills, presence', 'and capabilities that software alone cannot provide.'],
       scrollCue: 'KEEP SCROLLING',
-      seasonLabel: 'Start building · Explore how it works'
+      seasonLabel: 'Start building'
     },
     3: {
-      headline: ['From', 'instruction', 'to execution.'],
-      footer: ['From research and marketing to physical tasks and specialist services.', 'One API to discover, hire and coordinate human capabilities.'],
+      headline: ['Skills, presence', 'and human', 'capabilities.'],
+      footer: ['AI can think, plan and automate, but the world still needs people.', 'Sofia gives AI agents access to real-world capabilities.'],
       scrollCue: 'KEEP SCROLLING',
-      seasonLabel: 'Start building · Explore how it works'
+      seasonLabel: 'Start building'
     },
     4: {
-      headline: ['Request. Match.', 'Execute.', 'Deliver.'],
-      footer: ['One interface between your AI and the people who make things happen.', 'HUMAN — The interface between AI and the human world.'],
-      scrollCue: 'START BUILDING',
-      seasonLabel: 'Explore how it works'
+      headline: ['What software', 'alone cannot', 'provide.'],
+      footer: ['From physical tasks to human judgment,', 'Sofia gives AI agents access to people.'],
+      scrollCue: 'SOFIA',
+      seasonLabel: 'Start building'
     }
   };
 
@@ -867,11 +867,11 @@ document.addEventListener('DOMContentLoaded', () => {
     e.preventDefault();
     closeModal(applyModal);
     applyForm.reset();
-    showToast('REQUEST RECEIVED · START BUILDING WITH HUMAN');
+    showToast('REQUEST RECEIVED · START BUILDING WITH SOFIA');
   });
 
   btnCopyCode.addEventListener('click', () => {
-    const cmd = 'curl -X POST https://api.human.dev/v1/requests -H "Authorization: Bearer $HUMAN_API_KEY"';
+    const cmd = 'curl -X POST https://api.sofia.dev/v1/requests -H "Authorization: Bearer $SOFIA_API_KEY"';
     if (navigator.clipboard) {
       navigator.clipboard.writeText(cmd).catch(() => {});
     }
@@ -1690,7 +1690,7 @@ document.addEventListener('DOMContentLoaded', () => {
       inlineForm.addEventListener('submit', (e) => {
         e.preventDefault();
         inlineForm.reset();
-        showToast('REQUEST RECEIVED · START BUILDING WITH HUMAN');
+        showToast('REQUEST RECEIVED · START BUILDING WITH SOFIA');
       });
     }
 
