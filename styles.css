@@ -1223,7 +1223,7 @@ html, body {
   scroll-margin-top: var(--header-h);
   border-top: 1px solid #181A18;
   padding-top: clamp(72px, 11.5vh, 130px);
-  padding-bottom: clamp(68px, 9.5vh, 120px);
+  padding-bottom: clamp(96px, 14vh, 170px);
 }
 
 .try-header {
