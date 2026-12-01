@@ -1311,7 +1311,7 @@ html, body {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: clamp(56px, 9.5vh, 110px) 7.3% clamp(22px, 3.2vh, 36px);
+  padding: clamp(104px, 16vh, 180px) 7.3% clamp(48px, 7vh, 84px);
 }
 
 .apply-colony-canvas {
@@ -1742,7 +1742,7 @@ html, body {
   }
 
   .apply-page {
-    padding: 48px 22px 28px;
+    padding: 88px 22px 44px;
   }
 
   .apply-content {

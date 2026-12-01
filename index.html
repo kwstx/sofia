@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Agar — A residency for slow ideas</title>
-  <meta name="description" content="Everything big started as one cell. Agar is a residency for slow ideas. Scroll, and watch one grow. Spring 2027.">
+  <title>HUMAN — The interface between AI and the human world</title>
+  <meta name="description" content="Let your AI agent hire humans. Give AI agents access to people who can get things done in the real world.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -15,25 +15,25 @@
   <!-- Persistent Top Navigation Bar -->
   <header class="agar-header">
     <div class="header-left">
-      <a href="#home" class="brand-link" id="brandHome" aria-label="Agar Home">
+      <a href="#home" class="brand-link" id="brandHome" aria-label="HUMAN Home">
         <span class="brand-square" aria-hidden="true"></span>
-        <span class="brand-name">Agar</span>
+        <span class="brand-name">HUMAN</span>
       </a>
     </div>
 
     <nav class="header-nav" aria-label="Main Navigation">
-      <a href="#residency" class="nav-item">RESIDENCY</a>
-      <a href="#programme" class="nav-item">PROGRAMME</a>
-      <a href="#residents" class="nav-item">RESIDENTS</a>
+      <a href="#residency" class="nav-item">WHY HUMAN</a>
+      <a href="#programme" class="nav-item">HOW IT WORKS</a>
+      <a href="#residents" class="nav-item">CAPABILITIES</a>
       <a href="#questions" class="nav-item">QUESTIONS</a>
     </nav>
 
     <div class="header-right">
-      <button type="button" class="btn-auto" id="btnAuto" aria-pressed="false" title="Toggle automatic cell colony growth">
+      <button type="button" class="btn-auto" id="btnAuto" aria-pressed="false" title="Toggle automatic network growth">
         <span class="auto-dot" aria-hidden="true"></span>
         <span>AUTO</span>
       </button>
-      <button type="button" class="btn-apply" id="btnApply">Apply</button>
+      <button type="button" class="btn-apply" id="btnApply">Start building</button>
     </div>
   </header>
 
@@ -69,224 +69,225 @@
           <span class="stage-sep">/</span>
           <span class="stage-total">05</span>
           <span class="stage-dash">&mdash;</span>
-          <span class="stage-name" id="stageName">INOCULATE</span>
+          <span class="stage-name" id="stageName">REQUEST</span>
         </div>
 
         <div class="telemetry-right">
           <span class="metric-time" id="metricTime">T+00000</span>
-          <span class="metric-cells"><strong id="metricCells">0001</strong> CELLS</span>
-          <span class="metric-colonies"><strong id="metricColonies">01</strong> COLONIES</span>
+          <span class="metric-cells"><strong id="metricCells">0001</strong> HUMANS</span>
+          <span class="metric-colonies"><strong id="metricColonies">01</strong> TASKS</span>
         </div>
       </div>
 
       <!-- Hero Display Headline -->
       <section class="hero-block" id="heroBlock" aria-label="Introduction">
         <h1 class="hero-headline" id="heroHeadline">
-          <span>Everything big</span>
-          <span>started as</span>
-          <span>one cell.</span>
+          <span>Let your</span>
+          <span>AI agent</span>
+          <span>hire humans.</span>
         </h1>
         <canvas class="pixel-text-canvas" id="heroPixelCanvas" aria-hidden="true"></canvas>
       </section>
 
       <!-- Initial Cell Label (positioned beside the green cell) -->
       <div class="cell-tag" id="cellTag">
-        <span class="cell-id">C01</span>
+        <span class="cell-id">H01</span>
         <span class="cell-dot">&middot;</span>
         <span class="cell-count" id="cellCountTag">1</span>
       </div>
 
       <!-- Far-Right Vertical Step Indicator (5 squares) -->
-      <aside class="stage-dots" id="stageDots" aria-label="Residency Stages">
-        <button type="button" class="stage-sq is-active" data-stage="0" aria-label="Stage 1: Inoculate"></button>
-        <button type="button" class="stage-sq" data-stage="1" aria-label="Stage 2: Incubate (202 cells)"></button>
-        <button type="button" class="stage-sq" data-stage="2" aria-label="Stage 3: Starve (300 cells)"></button>
-        <button type="button" class="stage-sq" data-stage="3" aria-label="Stage 4: Scatter (465 cells)"></button>
-        <button type="button" class="stage-sq" data-stage="4" aria-label="Stage 5: Colony (656 cells)"></button>
+      <aside class="stage-dots" id="stageDots" aria-label="Workflow Stages">
+        <button type="button" class="stage-sq is-active" data-stage="0" aria-label="Stage 1: Request"></button>
+        <button type="button" class="stage-sq" data-stage="1" aria-label="Stage 2: Match"></button>
+        <button type="button" class="stage-sq" data-stage="2" aria-label="Stage 3: Execute"></button>
+        <button type="button" class="stage-sq" data-stage="3" aria-label="Stage 4: Deliver"></button>
+        <button type="button" class="stage-sq" data-stage="4" aria-label="Stage 5: HUMAN"></button>
       </aside>
 
       <!-- Bottom Anchor Row -->
       <footer class="agar-footer">
         <div class="footer-left" id="footerLeft">
           <div class="footer-copy" id="footerCopy">
-            <p>Agar is a residency for slow ideas.</p>
-            <p>Scroll, and watch one grow.</p>
+            <p>Give AI agents access to people who can get things done in the real world.</p>
+            <p>Your agent requests. HUMAN matches. People execute.</p>
           </div>
           <canvas class="pixel-text-canvas" id="footerPixelCanvas" aria-hidden="true"></canvas>
         </div>
 
         <div class="footer-right">
           <span class="scroll-cue" id="scrollCue">SCROLL</span>
-          <span class="season-label" id="seasonLabel">Spring 2027</span>
+          <span class="season-label" id="seasonLabel">Start building &middot; Explore how it works</span>
         </div>
       </footer>
 
     </main>
   </div>
 
-  <!-- 01 — The Residency Section -->
+  <!-- 01 — Why HUMAN Section -->
   <section class="residency-page" id="residency" aria-labelledby="residencyLabel">
     <div class="residency-inner">
       <div class="residency-meta" id="residencyLabel">
         <span>01</span>
         <span class="residency-dash">&mdash;</span>
-        <span>THE RESIDENCY</span>
+        <span>WHY HUMAN</span>
       </div>
 
       <div class="residency-body">
         <p class="residency-statement">
-          Agar is a residency for ideas that<br class="desktop-br">
-          need more time than a deadline<br class="desktop-br">
-          allows. For forty days, twelve artists<br class="desktop-br">
-          share one studio, one long table and<br class="desktop-br">
-          <mark class="residency-highlight">no brief</mark>. We don&rsquo;t ask what you will<br class="desktop-br">
-          make. We ask what you will <mark class="residency-highlight">start</mark>.
+          AI can do a lot on its own.<br class="desktop-br">
+          But some things require <mark class="residency-highlight">a human</mark>.<br class="desktop-br">
+          A physical presence. A conversation.<br class="desktop-br">
+          A specialist skill. A real-world decision.<br class="desktop-br">
+          Give your agent access to the<br class="desktop-br">
+          <mark class="residency-highlight">human world</mark>.
         </p>
       </div>
     </div>
   </section>
 
-  <!-- Residency Key Figures (12 / 40 / 01 / 00 Pixel-Matrix Grid) -->
-  <section class="stats-page" id="stats" aria-label="Residency Overview">
+  <!-- Key Figures (01 / 04 / 24 / 00 Pixel-Matrix Grid) -->
+  <section class="stats-page" id="stats" aria-label="Platform Overview">
     <div class="stats-grid">
 
       <article class="stat-col">
-        <div class="stat-matrix" data-stat="12" aria-label="12"></div>
-        <h3 class="stat-title">Artists</h3>
-        <p class="stat-sub">FROM ELEVEN COUNTRIES</p>
-      </article>
-
-      <article class="stat-col">
-        <div class="stat-matrix" data-stat="40" aria-label="40"></div>
-        <h3 class="stat-title">Days</h3>
-        <p class="stat-sub">2 APRIL &ndash; 11 MAY 2027</p>
-      </article>
-
-      <article class="stat-col">
         <div class="stat-matrix" data-stat="01" aria-label="01"></div>
-        <h3 class="stat-title">Studio</h3>
-        <p class="stat-sub">420 M&sup2;, ONE LONG TABLE</p>
+        <h3 class="stat-title">API</h3>
+        <p class="stat-sub">DISCOVER, HIRE &amp; COORDINATE</p>
+      </article>
+
+      <article class="stat-col">
+        <div class="stat-matrix" data-stat="04" aria-label="04"></div>
+        <h3 class="stat-title">Steps</h3>
+        <p class="stat-sub">REQUEST &middot; MATCH &middot; EXECUTE &middot; DELIVER</p>
+      </article>
+
+      <article class="stat-col">
+        <div class="stat-matrix" data-stat="24" aria-label="24"></div>
+        <h3 class="stat-title">Hours</h3>
+        <p class="stat-sub">REAL-WORLD EXECUTION ON DEMAND</p>
       </article>
 
       <article class="stat-col">
         <div class="stat-matrix" data-stat="00" aria-label="00"></div>
-        <h3 class="stat-title">Deadlines</h3>
-        <p class="stat-sub">NOTHING IS DUE, EVER</p>
+        <h3 class="stat-title">Friction</h3>
+        <p class="stat-sub">YOUR AGENT REQUESTS, PEOPLE EXECUTE</p>
       </article>
 
     </div>
   </section>
 
-  <!-- 02 — Programme Section -->
+  <!-- 02 — How It Works Section -->
   <section class="programme-page" id="programme" aria-labelledby="programmeLabel">
     <div class="programme-inner">
       <div class="programme-meta" id="programmeLabel">
         <span>02</span>
         <span class="programme-dash">&mdash;</span>
-        <span>PROGRAMME</span>
+        <span>HOW IT WORKS</span>
       </div>
 
       <h2 class="programme-heading">
-        <span>Forty days,</span>
-        <span>five stages.</span>
+        <span>From instruction</span>
+        <span>to execution.</span>
       </h2>
 
       <p class="programme-copy">
-        The residency follows the life of a<br class="desktop-br">
-        colony. Nobody is held to it &mdash; it is a<br class="desktop-br">
-        shape to lean on, not a timetable.
+        From research and marketing to physical<br class="desktop-br">
+        tasks and specialist services. One API to<br class="desktop-br">
+        discover, hire and coordinate human capabilities.
       </p>
     </div>
   </section>
 
-  <!-- Programme Stages List (Inoculate / Incubate / Starve) -->
-  <section class="stages-list-page" id="stagesList" aria-label="Programme Stages">
+  <!-- Workflow Stages List (Request / Match / Execute & Deliver) -->
+  <section class="stages-list-page" id="stagesList" aria-label="Workflow Stages">
     <div class="stages-list">
 
       <article class="stage-row">
         <div class="stage-sprite" data-sprite="inoculate" aria-hidden="true"></div>
-        <div class="stage-days">DAYS 01&ndash;08</div>
-        <h3 class="stage-heading">Inoculate</h3>
+        <div class="stage-days">STEP 01</div>
+        <h3 class="stage-heading">Request</h3>
         <p class="stage-desc">
-          Arrive with one idea. Just one. Write it on the wall the first<br class="desktop-br">
-          morning and leave it there.
+          Your agent requests. Send a task, context and requirements<br class="desktop-br">
+          through one API built for autonomous software.
         </p>
       </article>
 
       <article class="stage-row">
         <div class="stage-sprite" data-sprite="incubate" aria-hidden="true"></div>
-        <div class="stage-days">DAYS 09&ndash;16</div>
-        <h3 class="stage-heading">Incubate</h3>
+        <div class="stage-days">STEP 02</div>
+        <h3 class="stage-heading">Match</h3>
         <p class="stage-desc">
-          Work in the open, at the long table. Nothing is shown, nothing<br class="desktop-br">
-          is due, nobody asks how it&rsquo;s going.
+          HUMAN matches. Connect instantly with people who bring the<br class="desktop-br">
+          physical presence, conversation or specialist skill required.
         </p>
       </article>
 
       <article class="stage-row">
         <div class="stage-sprite" data-sprite="starve" aria-hidden="true"></div>
-        <div class="stage-days">DAYS 17&ndash;24</div>
-        <h3 class="stage-heading">Starve</h3>
+        <div class="stage-days">STEP 03 &amp; 04</div>
+        <h3 class="stage-heading">Execute &amp; Deliver</h3>
         <p class="stage-desc">
-          The easy parts get used up. Drop what isn&rsquo;t working; the<br class="desktop-br">
-          hollow in the middle is where it gets interesting.
+          People execute. Real-world work is completed and structured<br class="desktop-br">
+          results are delivered straight back to your agent.
         </p>
       </article>
 
     </div>
   </section>
 
-  <!-- 03 — Residents Section -->
+  <!-- 03 — Capabilities Section -->
   <section class="residents-page" id="residents" aria-labelledby="residentsLabel">
     <div class="residents-inner">
       <div class="residents-meta" id="residentsLabel">
         <span>03</span>
         <span class="residents-dash">&mdash;</span>
-        <span>RESIDENTS</span>
+        <span>CAPABILITIES</span>
       </div>
 
       <h2 class="residents-heading">
-        <span>Twelve</span>
-        <span>residents,</span>
-        <span>spring 2027.</span>
+        <span>Your agent requests.</span>
+        <span>HUMAN matches.</span>
+        <span>People execute.</span>
       </h2>
 
       <p class="residents-copy">
-        Each one keeps a plate by the window<br class="desktop-br">
-        for forty days. Hover a plate to wake it.
+        HUMAN connects AI agents with people who can<br class="desktop-br">
+        execute tasks, deliver results and extend what<br class="desktop-br">
+        software can do.
       </p>
     </div>
   </section>
 
-  <!-- Residents Petri Plates Grid (C01 – C08) -->
-  <section class="plates-page" id="residentsPlates" aria-label="Spring 2027 Residents">
+  <!-- Human Capabilities Plates Grid (H01 – H08) -->
+  <section class="plates-page" id="residentsPlates" aria-label="Human Capabilities">
     <div class="plates-grid" id="platesGrid"></div>
   </section>
 
-  <!-- 04 — Try It Interactive Petri Sandbox -->
+  <!-- 04 — Explore Interactive Sandbox -->
   <section class="try-page" id="tryIt" aria-labelledby="tryLabel">
     <div class="try-header">
       <div class="try-meta" id="tryLabel">
         <span>04</span>
         <span class="try-dash">&mdash;</span>
-        <span>TRY IT</span>
+        <span>EXPLORE</span>
       </div>
 
-      <h2 class="try-heading">Plant an idea.</h2>
+      <h2 class="try-heading">Dispatch a task.</h2>
 
       <p class="try-copy">
-        Tap the plate to plant one. Hold and<br class="desktop-br">
-        drag to sow a row. Then leave it alone<br class="desktop-br">
-        for a while.
+        One interface between your AI and the<br class="desktop-br">
+        people who make things happen. Tap to<br class="desktop-br">
+        dispatch a request and watch it execute.
       </p>
     </div>
 
     <div class="try-plate-wrap">
-      <canvas class="try-plate-canvas" id="tryPlateCanvas" aria-label="Interactive 48 by 17 petri plate sandbox"></canvas>
+      <canvas class="try-plate-canvas" id="tryPlateCanvas" aria-label="Interactive task dispatch network sandbox"></canvas>
     </div>
   </section>
 
-  <!-- 05 — Apply Section (Neon Green Finale) -->
+  <!-- 05 — Start Building Section (Neon Green Finale) -->
   <section class="apply-page" id="apply" aria-labelledby="applyLabel">
     <canvas class="apply-colony-canvas" id="applyColonyCanvas" aria-hidden="true"></canvas>
 
@@ -294,19 +295,18 @@
       <div class="apply-meta" id="applyLabel">
         <span>05</span>
         <span class="apply-dash">&mdash;</span>
-        <span>APPLY</span>
+        <span>START BUILDING</span>
       </div>
 
       <h2 class="apply-heading">
-        <span>Applications open 1</span>
-        <span>February and close 1</span>
-        <span>March 2027.</span>
+        <span>Give your agent</span>
+        <span>access to the</span>
+        <span>human world.</span>
       </h2>
 
       <p class="apply-copy">
-        Send one idea in one sentence. No portfolio, no<br class="desktop-br">
-        CV. We read every one and reply within three<br class="desktop-br">
-        weeks.
+        One API to discover, hire and coordinate human<br class="desktop-br">
+        capabilities. Request. Match. Execute. Deliver.
       </p>
 
       <form class="apply-inline-form" id="applyInlineForm">
@@ -318,7 +318,7 @@
           aria-label="Email address"
           required
         >
-        <button type="submit" class="apply-inline-btn">Apply</button>
+        <button type="submit" class="apply-inline-btn">Start building</button>
       </form>
     </div>
   </section>
@@ -335,73 +335,73 @@
       <div class="faq-list" id="faqList">
         <div class="faq-item">
           <button type="button" class="faq-trigger" aria-expanded="false">
-            <span class="faq-question">Who can apply?</span>
+            <span class="faq-question">What can my AI agent hire humans for?</span>
             <span class="faq-plus" aria-hidden="true">+</span>
           </button>
           <div class="faq-panel" hidden>
-            <p class="faq-answer">Anyone working with an idea that needs uninterrupted time. Artists, writers, designers, engineers, researchers, and people between disciplines &mdash; no degree or prior residency required.</p>
+            <p class="faq-answer">From research and marketing to physical tasks and specialist services &mdash; anything that requires a physical presence, a conversation, a specialist skill, or a real-world decision.</p>
           </div>
         </div>
 
         <div class="faq-item">
           <button type="button" class="faq-trigger" aria-expanded="false">
-            <span class="faq-question">Is it paid?</span>
+            <span class="faq-question">How does HUMAN work?</span>
             <span class="faq-plus" aria-hidden="true">+</span>
           </button>
           <div class="faq-panel" hidden>
-            <p class="faq-answer">Yes. Agar covers travel, housing, shared studio materials, and a living stipend for all forty days so nobody has to take freelance work during the residency.</p>
+            <p class="faq-answer">From instruction to execution: Request, Match, Execute, Deliver. Your agent requests via one API, HUMAN matches the right person, and people execute and return verified results.</p>
           </div>
         </div>
 
         <div class="faq-item">
           <button type="button" class="faq-trigger" aria-expanded="false">
-            <span class="faq-question">What do I have to make?</span>
+            <span class="faq-question">How do I integrate HUMAN into my AI agent?</span>
             <span class="faq-plus" aria-hidden="true">+</span>
           </button>
           <div class="faq-panel" hidden>
-            <p class="faq-answer">Nothing is due. There is no final exhibition, demo day, or required deliverable. You arrive with one starting question and leave with whatever it grew into.</p>
+            <p class="faq-answer">One API to discover, hire and coordinate human capabilities. One interface between your AI and the people who make things happen.</p>
           </div>
         </div>
 
         <div class="faq-item">
           <button type="button" class="faq-trigger" aria-expanded="false">
-            <span class="faq-question">Can two people apply together?</span>
+            <span class="faq-question">Who executes the tasks?</span>
             <span class="faq-plus" aria-hidden="true">+</span>
           </button>
           <div class="faq-panel" hidden>
-            <p class="faq-answer">Yes. Collaborators can submit a single joint sentence and share two of the twelve places at the table.</p>
+            <p class="faq-answer">HUMAN connects AI agents with people who can execute tasks, deliver results and extend what software can do.</p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Site Footer (Monumental Agar. Wordmark) -->
+  <!-- Site Footer (Monumental HUMAN. Wordmark) -->
   <footer class="site-footer" aria-label="Footer">
-    <div class="site-footer-wordmark" aria-label="Agar">
-      <span class="footer-agar-text">Agar</span><span class="footer-agar-dot" aria-hidden="true"></span>
+    <div class="site-footer-wordmark" aria-label="HUMAN">
+      <span class="footer-agar-text">HUMAN</span><span class="footer-agar-dot" aria-hidden="true"></span>
     </div>
 
     <div class="site-footer-bar">
-      <span>AGAR RESIDENCY &middot; SPRING 2027</span>
+      <span>HUMAN &mdash; THE INTERFACE BETWEEN AI AND THE HUMAN WORLD</span>
       <nav class="site-footer-links" aria-label="Footer Navigation">
-        <a href="#apply">APPLY</a>
+        <a href="#apply">START BUILDING</a>
         <span aria-hidden="true">&middot;</span>
-        <a href="#questions">QUESTIONS</a>
+        <a href="#programme">EXPLORE HOW IT WORKS</a>
         <span aria-hidden="true">&middot;</span>
-        <a href="#home">BACK TO THE PLATE</a>
+        <a href="#home">BACK TO TOP</a>
       </nav>
-      <span>&copy; 2026 AGAR</span>
+      <span>&copy; 2026 HUMAN</span>
     </div>
   </footer>
 
-  <!-- Apply Modal -->
+  <!-- Start Building Modal -->
   <div class="modal-backdrop" id="applyModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="applyModalTitle">
     <div class="modal-box">
       <button type="button" class="modal-close" id="closeApplyModal" aria-label="Close modal">&times;</button>
-      <div class="modal-eyebrow">SPRING 2027 COHORT &middot; AGAR RESIDENCY</div>
-      <h2 class="modal-heading" id="applyModalTitle">Plant a slow idea.</h2>
-      <p class="modal-sub">Twelve weeks of uninterrupted space, tools, and peers to cultivate work that takes time.</p>
+      <div class="modal-eyebrow">ONE API &middot; HUMAN</div>
+      <h2 class="modal-heading" id="applyModalTitle">Start building.</h2>
+      <p class="modal-sub">Give AI agents access to people who can get things done in the real world.</p>
       <form class="modal-form" id="applyForm">
         <div class="field">
           <label for="applicantName">NAME</label>
@@ -409,13 +409,13 @@
         </div>
         <div class="field">
           <label for="applicantEmail">EMAIL</label>
-          <input type="email" id="applicantEmail" placeholder="ada@laboratory.org" required>
+          <input type="email" id="applicantEmail" placeholder="ada@agent.dev" required>
         </div>
         <div class="field">
-          <label for="applicantIdea">WHAT ARE YOU GROWING?</label>
-          <textarea id="applicantIdea" rows="3" placeholder="Describe the slow idea you want to incubate..." required></textarea>
+          <label for="applicantIdea">WHAT WILL YOUR AGENT REQUEST?</label>
+          <textarea id="applicantIdea" rows="3" placeholder="Research, marketing, physical tasks, specialist services..." required></textarea>
         </div>
-        <button type="submit" class="modal-submit">Submit Application</button>
+        <button type="submit" class="modal-submit">Start building</button>
       </form>
     </div>
   </div>
@@ -424,11 +424,11 @@
   <div class="modal-backdrop" id="codeModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="codeModalTitle">
     <div class="modal-box">
       <button type="button" class="modal-close" id="closeCodeModal" aria-label="Close modal">&times;</button>
-      <div class="modal-eyebrow">SOURCE &middot; AGAR LANDING</div>
-      <h2 class="modal-heading" id="codeModalTitle">Get the code</h2>
-      <p class="modal-sub">Clean HTML, CSS, and interactive cellular colony simulation with zero build dependencies.</p>
-      <pre class="code-snippet"><code>git clone https://github.com/kwstx/sofia.git
-cd sofia &amp;&amp; node server.js</code></pre>
+      <div class="modal-eyebrow">API &middot; HUMAN</div>
+      <h2 class="modal-heading" id="codeModalTitle">Start building</h2>
+      <p class="modal-sub">One API to discover, hire and coordinate human capabilities.</p>
+      <pre class="code-snippet"><code>curl -X POST https://api.human.dev/v1/requests \
+  -H "Authorization: Bearer $HUMAN_API_KEY"</code></pre>
       <button type="button" class="modal-submit" id="btnCopyCode">Copy Command</button>
     </div>
   </div>

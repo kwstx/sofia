@@ -48,43 +48,43 @@ document.addEventListener('DOMContentLoaded', () => {
   const COLONY_THRESHOLD = 656;
 
   const STAGES = [
-    { code: '01', name: 'INOCULATE', targetCells: 1 },
-    { code: '02', name: 'INCUBATE', targetCells: 202 },
-    { code: '03', name: 'STARVE', targetCells: 300 },
-    { code: '04', name: 'SCATTER', targetCells: 465 },
-    { code: '05', name: 'COLONY', targetCells: 656 }
+    { code: '01', name: 'REQUEST', targetCells: 1 },
+    { code: '02', name: 'MATCH', targetCells: 202 },
+    { code: '03', name: 'EXECUTE', targetCells: 300 },
+    { code: '04', name: 'DELIVER', targetCells: 465 },
+    { code: '05', name: 'HUMAN', targetCells: 656 }
   ];
 
   const COPY_STATES = {
     0: {
-      headline: ['Everything big', 'started as', 'one cell.'],
-      footer: ['Agar is a residency for slow ideas.', 'Scroll, and watch one grow.'],
+      headline: ['Let your', 'AI agent', 'hire humans.'],
+      footer: ['Give AI agents access to people who can get things done in the real world.', 'Your agent requests. HUMAN matches. People execute.'],
       scrollCue: 'SCROLL',
-      seasonLabel: 'Spring 2027'
+      seasonLabel: 'Start building · Explore how it works'
     },
     1: {
-      headline: ['Give it room', 'and time,', 'and it grows.'],
-      footer: ['Forty days with nothing due.', 'Twelve artists, one shared studio.'],
+      headline: ['AI can do', 'a lot on', 'its own.'],
+      footer: ['But some things require a human. A physical presence. A conversation.', 'A specialist skill. A real-world decision.'],
       scrollCue: 'KEEP SCROLLING',
-      seasonLabel: 'Spring 2027'
+      seasonLabel: 'Start building · Explore how it works'
     },
     2: {
-      headline: ['Then it runs', 'out of what it', 'already knew.'],
-      footer: ['Halfway, the easy parts are used up.', 'That is where the work begins.'],
+      headline: ['Give your agent', 'access to the', 'human world.'],
+      footer: ['HUMAN connects AI agents with people who can execute tasks,', 'deliver results and extend what software can do.'],
       scrollCue: 'KEEP SCROLLING',
-      seasonLabel: 'Spring 2027'
+      seasonLabel: 'Start building · Explore how it works'
     },
     3: {
-      headline: ['And it breaks', 'into new', 'beginnings.'],
-      footer: ['Ideas split, travel and settle.', 'What you drop, someone picks up.'],
+      headline: ['From', 'instruction', 'to execution.'],
+      footer: ['From research and marketing to physical tasks and specialist services.', 'One API to discover, hire and coordinate human capabilities.'],
       scrollCue: 'KEEP SCROLLING',
-      seasonLabel: 'Spring 2027'
+      seasonLabel: 'Start building · Explore how it works'
     },
     4: {
-      headline: ['Forty days.', 'Twelve artists.', 'One plate.'],
-      footer: ['Applications open 1 February', 'and close 1 March 2027.'],
-      scrollCue: 'SPRING 2027',
-      seasonLabel: 'Apply below'
+      headline: ['Request. Match.', 'Execute.', 'Deliver.'],
+      footer: ['One interface between your AI and the people who make things happen.', 'HUMAN — The interface between AI and the human world.'],
+      scrollCue: 'START BUILDING',
+      seasonLabel: 'Explore how it works'
     }
   };
 
@@ -867,16 +867,16 @@ document.addEventListener('DOMContentLoaded', () => {
     e.preventDefault();
     closeModal(applyModal);
     applyForm.reset();
-    showToast('APPLICATION RECEIVED · SPRING 2027');
+    showToast('REQUEST RECEIVED · START BUILDING WITH HUMAN');
   });
 
   btnCopyCode.addEventListener('click', () => {
-    const cmd = 'git clone https://github.com/kwstx/sofia.git && cd sofia && node server.js';
+    const cmd = 'curl -X POST https://api.human.dev/v1/requests -H "Authorization: Bearer $HUMAN_API_KEY"';
     if (navigator.clipboard) {
       navigator.clipboard.writeText(cmd).catch(() => {});
     }
     closeModal(codeModal);
-    showToast('CLONE COMMAND COPIED TO CLIPBOARD');
+    showToast('API COMMAND COPIED TO CLIPBOARD');
   });
 
   document.addEventListener('keydown', (e) => {
@@ -899,36 +899,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // --- Pixel-Matrix Stat Digits (12, 40, 01, 00) ---
   function renderStatMatrices() {
     const STAT_BITMAPS = {
-      '12': [
-        [
-          '..G..',
-          '.GG..',
-          '..G..',
-          '..G..',
-          '..P..',
-          '..G..',
-          '.GGG.'
-        ],
-        [
-          '.GGG.',
-          'G...G',
-          '....G',
-          '..GG.',
-          '.G...',
-          'G....',
-          'GGGGG'
-        ]
-      ],
-      '40': [
-        [
-          '...G.',
-          '..GG.',
-          '.P.G.',
-          'G..G.',
-          'GGGGG',
-          '...G.',
-          '...G.'
-        ],
+      '04': [
         [
           '.GGG.',
           'G...G',
@@ -937,6 +908,35 @@ document.addEventListener('DOMContentLoaded', () => {
           'GG..G',
           'G...G',
           '.GGG.'
+        ],
+        [
+          '...G.',
+          '..GG.',
+          '.P.G.',
+          'G..G.',
+          'GGGGG',
+          '...G.',
+          '...G.'
+        ]
+      ],
+      '24': [
+        [
+          '.GGG.',
+          'G...G',
+          '....G',
+          '..GG.',
+          '.G...',
+          'G....',
+          'GGGGG'
+        ],
+        [
+          '...G.',
+          '..GG.',
+          '.P.G.',
+          'G..G.',
+          'GGGGG',
+          '...G.',
+          '...G.'
         ]
       ],
       '01': [
@@ -1093,10 +1093,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const RESIDENTS = [
       {
-        code: 'C01',
-        city: 'Lisbon',
-        name: 'Ines Varga',
-        role: 'Sound',
+        code: 'H01',
+        city: 'Research',
+        name: 'Field Research',
+        role: 'Primary interviews & synthesis',
         grid: [
           '................',
           '................',
@@ -1117,10 +1117,10 @@ document.addEventListener('DOMContentLoaded', () => {
         ]
       },
       {
-        code: 'C02',
-        city: 'Graz',
-        name: 'Tomás Reiter',
-        role: 'Ceramics',
+        code: 'H02',
+        city: 'Marketing',
+        name: 'Campaign Execution',
+        role: 'Outreach, creative & launches',
         grid: [
           '..DD..DDGG..GGGG',
           '...GG.......DGGG',
@@ -1141,10 +1141,10 @@ document.addEventListener('DOMContentLoaded', () => {
         ]
       },
       {
-        code: 'C03',
-        city: 'Malmö',
-        name: 'Mei Lindqvist',
-        role: 'Typography',
+        code: 'H03',
+        city: 'Physical',
+        name: 'On-Site Presence',
+        role: 'Inspections, visits & errands',
         grid: [
           '.....D..........',
           '.....D..........',
@@ -1165,10 +1165,10 @@ document.addEventListener('DOMContentLoaded', () => {
         ]
       },
       {
-        code: 'C04',
-        city: 'Lagos',
-        name: 'Amara Okafor',
-        role: 'Textiles',
+        code: 'H04',
+        city: 'Conversation',
+        name: 'Human Outreach',
+        role: 'Calls, negotiation & follow-up',
         grid: [
           '.....GGGGGGGGG..',
           '....GGGGGGGGGG..',
@@ -1189,10 +1189,10 @@ document.addEventListener('DOMContentLoaded', () => {
         ]
       },
       {
-        code: 'C05',
-        city: 'Cluj',
-        name: 'Jonah Petrescu',
-        role: 'Film',
+        code: 'H05',
+        city: 'Specialist',
+        name: 'Expert Review',
+        role: 'Domain judgment & sign-off',
         grid: [
           '....GGGGGG....DD',
           '...GGGGGGG......',
@@ -1213,10 +1213,10 @@ document.addEventListener('DOMContentLoaded', () => {
         ]
       },
       {
-        code: 'C06',
-        city: 'Amman',
-        name: 'Sana Ibrahim',
-        role: 'Architecture',
+        code: 'H06',
+        city: 'Operations',
+        name: 'Real-World Ops',
+        role: 'Logistics, handoffs & setup',
         grid: [
           '...GGGGGGG.D.DDG',
           '....GGGGGG.DDDDG',
@@ -1237,10 +1237,10 @@ document.addEventListener('DOMContentLoaded', () => {
         ]
       },
       {
-        code: 'C07',
-        city: 'Valencia',
-        name: 'Lucía Ferrer',
-        role: 'Painting',
+        code: 'H07',
+        city: 'Decisions',
+        name: 'Judgment Calls',
+        role: 'Nuanced real-world decisions',
         grid: [
           '................',
           '................',
@@ -1261,10 +1261,10 @@ document.addEventListener('DOMContentLoaded', () => {
         ]
       },
       {
-        code: 'C08',
-        city: 'Osaka',
-        name: 'Kenji Arai',
-        role: 'Code',
+        code: 'H08',
+        city: 'Coordination',
+        name: 'Multi-Step Delivery',
+        role: 'End-to-end human workflows',
         grid: [
           '................',
           'W......GG.......',
@@ -1690,7 +1690,7 @@ document.addEventListener('DOMContentLoaded', () => {
       inlineForm.addEventListener('submit', (e) => {
         e.preventDefault();
         inlineForm.reset();
-        showToast('APPLICATION RECEIVED · SPRING 2027');
+        showToast('REQUEST RECEIVED · START BUILDING WITH HUMAN');
       });
     }
 
