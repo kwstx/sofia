@@ -1007,24 +1007,24 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // --- Programme Stage Colony Sprites (Inoculate, Incubate, Starve) ---
+  // --- Workflow Stage Pixel Sprites (Request, Match, Execute & Deliver) ---
   function renderStageSprites() {
     const SPRITES = {
-      inoculate: [
-        '.....G..GG......',
-        '....GGGGGG......',
-        '..GGGGGGGG......',
-        '..GGGGGGGG......',
-        '.GGGGGGGGG......',
+      request: [
+        '................',
         '.GGGGGGGGGG.....',
-        '.GGGGGGGGGGG....',
-        '.GGGGGGGGGGG....',
+        '.GKWKDKKKKG.....',
+        '.GDDDDDDDDG.....',
+        '.GKKKKKKKKG.....',
+        '.GKGKKKKKKG..G..',
+        '.GKKGKKKKK...GG.',
+        '.GKKKGKKGGGGGGGG',
+        '.GKKGKKKKK...GG.',
+        '.GKGKGGGKKG..G..',
+        '.GKKKKKKKKG.....',
         '.GGGGGGGGGG.....',
-        '.GGGGGGGGG......',
-        '..GGGGGGKD......',
-        '..GGGG.KK.......',
-        '..DGGG.KK....KG.',
-        '...GG.KDD.WK.GG.',
+        '..DDDDDDDDDD....',
+        '................',
         '................'
       ],
       incubate: [
