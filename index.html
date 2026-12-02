@@ -246,15 +246,12 @@
       </div>
 
       <h2 class="residents-heading">
-        <span>Skills, presence</span>
-        <span>and human</span>
-        <span>capabilities.</span>
+        <span>Human capabilities.</span>
+        <span>Real-world execution.</span>
       </h2>
 
       <p class="residents-copy">
-        AI can think, plan and automate, but the world<br class="desktop-br">
-        still needs people. Sofia extends what software<br class="desktop-br">
-        alone can accomplish.
+        AI can think, plan and automate. Sofia connects it to people who can gather information, execute tasks and get things done beyond the screen.
       </p>
     </div>
   </section>
@@ -311,15 +308,17 @@
 
       <form class="apply-inline-form" id="applyInlineForm">
         <input
-          type="email"
-          class="apply-email-input"
-          id="applyInlineEmail"
-          placeholder="you@example.com"
-          aria-label="Email address"
-          required
+          type="text"
+          class="apply-email-input apply-api-input"
+          id="applyInlineCommand"
+          value='curl -X POST https://api.sofia.dev/v1/requests -H "Authorization: Bearer $SOFIA_API_KEY"'
+          title='curl -X POST https://api.sofia.dev/v1/requests -H "Authorization: Bearer $SOFIA_API_KEY"'
+          aria-label="Sofia API command"
+          readonly
         >
-        <button type="submit" class="apply-inline-btn">Start building</button>
+        <button type="submit" class="apply-inline-btn" id="applyInlineCopyBtn">Copy command</button>
       </form>
+      <a href="#programme" class="apply-docs-link">Docs</a>
     </div>
   </section>
 
@@ -339,7 +338,7 @@
             <span class="faq-plus" aria-hidden="true">+</span>
           </button>
           <div class="faq-panel" hidden>
-            <p class="faq-answer">From research and marketing to physical tasks and specialist services &mdash; anything that requires a physical presence, a conversation, a specialist skill, or a real-world decision.</p>
+            <p class="faq-answer">From physical inspections and local operations to marketing, research, real-world data collection, customer interviews and specialist services. Whether it needs first-hand information, human judgment, interaction or physical presence, Sofia connects your agent to the people who can get it done.</p>
           </div>
         </div>
 
@@ -349,7 +348,7 @@
             <span class="faq-plus" aria-hidden="true">+</span>
           </button>
           <div class="faq-panel" hidden>
-            <p class="faq-answer">From instruction to execution: Request, Match, Execute, Deliver. Your agent requests via one API, Sofia matches the right person, and people execute and return verified results.</p>
+            <p class="faq-answer">Your agent submits a request. Sofia finds suitable people, coordinates execution and collects the results. Everything happens through one interface, from instruction to completed work.</p>
           </div>
         </div>
 
@@ -359,7 +358,7 @@
             <span class="faq-plus" aria-hidden="true">+</span>
           </button>
           <div class="faq-panel" hidden>
-            <p class="faq-answer">One API to discover, hire and coordinate human capabilities. One interface between your AI and the people who make things happen.</p>
+            <p class="faq-answer">Connect through one API to discover human capabilities, create tasks, manage execution and receive real-time updates and structured results. Built for developers and autonomous agents.</p>
           </div>
         </div>
 
@@ -369,7 +368,17 @@
             <span class="faq-plus" aria-hidden="true">+</span>
           </button>
           <div class="faq-panel" hidden>
-            <p class="faq-answer">Sofia connects AI agents with people who can execute tasks, deliver results and extend what software can do.</p>
+            <p class="faq-answer">Verified contributors, qualified professionals, specialists, creators and local service providers. People are matched according to their skills, experience, location and availability.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span class="faq-question">How does Sofia ensure reliable execution?</span>
+            <span class="faq-plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-panel" hidden>
+            <p class="faq-answer">Sofia tracks task progress, manages coordination and collects deliverables and supporting evidence. Quality checks, completion requirements and backup assignments help keep tasks on track.</p>
           </div>
         </div>
       </div>

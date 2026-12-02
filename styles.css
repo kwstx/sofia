@@ -1094,9 +1094,9 @@ html, body {
 .residents-heading {
   margin-left: 30.3%;
   font-family: var(--font-sans);
-  font-size: clamp(40px, 5.1vw, 84px);
+  font-size: clamp(30px, 3.6vw, 60px);
   font-weight: 500;
-  line-height: 0.98;
+  line-height: 1.02;
   letter-spacing: -0.04em;
   color: var(--text-bright);
   flex-shrink: 0;
@@ -1381,7 +1381,7 @@ html, body {
 }
 
 .apply-email-input {
-  width: clamp(220px, 27.5vw, 410px);
+  width: clamp(240px, 32vw, 480px);
   height: clamp(38px, 4.8vh, 46px);
   border-radius: 9999px;
   background-color: transparent;
@@ -1392,6 +1392,13 @@ html, body {
   color: #0D0E0D;
   outline: none;
   transition: background-color 0.15s ease;
+}
+
+.apply-api-input {
+  font-family: var(--font-mono);
+  font-size: clamp(11px, 0.84vw, 13px);
+  letter-spacing: -0.01em;
+  cursor: text;
 }
 
 .apply-email-input::placeholder {
@@ -1423,6 +1430,28 @@ html, body {
 
 .apply-inline-btn:active {
   transform: scale(0.97);
+}
+
+.apply-docs-link {
+  display: inline-block;
+  margin-top: clamp(10px, 1.4vh, 16px);
+  margin-left: 20px;
+  font-family: var(--font-mono);
+  font-size: clamp(9.5px, 0.72vw, 11px);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(13, 14, 13, 0.72);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(13, 14, 13, 0.35);
+  padding-bottom: 2px;
+  line-height: 1;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.apply-docs-link:hover {
+  color: #0D0E0D;
+  border-bottom-color: #0D0E0D;
 }
 
 /* ==========================================================================

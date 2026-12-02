@@ -1095,8 +1095,8 @@ document.addEventListener('DOMContentLoaded', () => {
       {
         code: 'H01',
         city: 'Research',
-        name: 'Field Research',
-        role: 'Primary interviews & synthesis',
+        name: 'Real-World Data Collection',
+        role: 'Field research, surveys & interviews',
         grid: [
           '................',
           '................',
@@ -1120,7 +1120,7 @@ document.addEventListener('DOMContentLoaded', () => {
         code: 'H02',
         city: 'Marketing',
         name: 'Campaign Execution',
-        role: 'Outreach, creative & launches',
+        role: 'UGC, product demos & brand activations',
         grid: [
           '..DD..DDGG..GGGG',
           '...GG.......DGGG',
@@ -1142,9 +1142,9 @@ document.addEventListener('DOMContentLoaded', () => {
       },
       {
         code: 'H03',
-        city: 'Physical',
-        name: 'On-Site Presence',
-        role: 'Inspections, visits & errands',
+        city: 'Physical Tasks',
+        name: 'On-Site Services',
+        role: 'Inspections, deliveries & local errands',
         grid: [
           '.....D..........',
           '.....D..........',
@@ -1166,9 +1166,9 @@ document.addEventListener('DOMContentLoaded', () => {
       },
       {
         code: 'H04',
-        city: 'Conversation',
-        name: 'Human Outreach',
-        role: 'Calls, negotiation & follow-up',
+        city: 'Human Interaction',
+        name: 'Outreach & Communication',
+        role: 'Calls, negotiations & customer interviews',
         grid: [
           '.....GGGGGGGGG..',
           '....GGGGGGGGGG..',
@@ -1190,9 +1190,9 @@ document.addEventListener('DOMContentLoaded', () => {
       },
       {
         code: 'H05',
-        city: 'Specialist',
-        name: 'Expert Review',
-        role: 'Domain judgment & sign-off',
+        city: 'Specialist Services',
+        name: 'Professional Expertise',
+        role: 'Technical assessments, expert reviews & consultations',
         grid: [
           '....GGGGGG....DD',
           '...GGGGGGG......',
@@ -1214,9 +1214,9 @@ document.addEventListener('DOMContentLoaded', () => {
       },
       {
         code: 'H06',
-        city: 'Operations',
-        name: 'Real-World Ops',
-        role: 'Logistics, handoffs & setup',
+        city: 'Business Operations',
+        name: 'Local Operations',
+        role: 'Supplier checks, logistics & equipment inspections',
         grid: [
           '...GGGGGGG.D.DDG',
           '....GGGGGG.DDDDG',
@@ -1238,9 +1238,9 @@ document.addEventListener('DOMContentLoaded', () => {
       },
       {
         code: 'H07',
-        city: 'Decisions',
-        name: 'Judgment Calls',
-        role: 'Nuanced real-world decisions',
+        city: 'Verification',
+        name: 'Real-World Validation',
+        role: 'Document checks, product testing & evidence collection',
         grid: [
           '................',
           '................',
@@ -1263,8 +1263,8 @@ document.addEventListener('DOMContentLoaded', () => {
       {
         code: 'H08',
         city: 'Coordination',
-        name: 'Multi-Step Delivery',
-        role: 'End-to-end human workflows',
+        name: 'End-to-End Execution',
+        role: 'Multi-person projects, local teams & multi-step workflows',
         grid: [
           '................',
           'W......GG.......',
@@ -1683,14 +1683,32 @@ document.addEventListener('DOMContentLoaded', () => {
     resizeTryPlate();
   }
 
-  // --- 05 — Apply Section Inverted Colony Canvas + Inline Form ---
+  // --- 05 — Apply Section Inverted Colony Canvas + Inline API Command ---
   function initApplySection() {
     const inlineForm = document.getElementById('applyInlineForm');
+    const inlineCommand = document.getElementById('applyInlineCommand');
+    const inlineCopyBtn = document.getElementById('applyInlineCopyBtn');
+    if (inlineCommand) {
+      inlineCommand.addEventListener('click', () => {
+        inlineCommand.select();
+      });
+    }
     if (inlineForm) {
       inlineForm.addEventListener('submit', (e) => {
         e.preventDefault();
-        inlineForm.reset();
-        showToast('REQUEST RECEIVED · START BUILDING WITH SOFIA');
+        const cmd = inlineCommand
+          ? inlineCommand.value
+          : 'curl -X POST https://api.sofia.dev/v1/requests -H "Authorization: Bearer $SOFIA_API_KEY"';
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(cmd).catch(() => {});
+        }
+        if (inlineCopyBtn) {
+          inlineCopyBtn.textContent = 'Copied';
+          setTimeout(() => {
+            inlineCopyBtn.textContent = 'Copy command';
+          }, 2000);
+        }
+        showToast('API COMMAND COPIED TO CLIPBOARD');
       });
     }
 
