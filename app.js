@@ -1377,26 +1377,51 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // --- 04 — Try It Interactive Petri Sandbox (48 x 17) ---
+  // --- 04 — Try It Interactive Petri Sandbox (48 x 17 desktop, 32 x 28 mobile) ---
   function initTryPlate() {
     const pCanvas = document.getElementById('tryPlateCanvas');
     if (!pCanvas) return;
     const pCtx = pCanvas.getContext('2d');
 
-    const COLS = 48;
-    const ROWS = 17;
+    let isMobilePlate = window.innerWidth <= 780;
+    let COLS = isMobilePlate ? 32 : 48;
+    let ROWS = isMobilePlate ? 28 : 17;
     let pWidth = 0;
     let pHeight = 0;
     let pDpr = window.devicePixelRatio || 1;
 
     // grid[r * COLS + c] = null | { colId, state: 'G' | 'P' | 'D', age, maxAge }
-    const grid = new Array(COLS * ROWS).fill(null);
+    let grid = new Array(COLS * ROWS).fill(null);
     // Refractory nutrient cooldown so green waves glide forward cohesively
-    const cool = new Uint8Array(COLS * ROWS);
-    const tryColonies = [];
+    let cool = new Uint8Array(COLS * ROWS);
+    let tryColonies = [];
     let hoverCell = null;
     let isDrawing = false;
     let activeDrawColonyId = null;
+
+    function resetTryGrid(mobile) {
+      isMobilePlate = mobile;
+      COLS = mobile ? 32 : 48;
+      ROWS = mobile ? 28 : 17;
+      grid = new Array(COLS * ROWS).fill(null);
+      cool = new Uint8Array(COLS * ROWS);
+      tryColonies = [];
+      hoverCell = null;
+      isDrawing = false;
+      activeDrawColonyId = null;
+
+      if (mobile) {
+        plantColony(7, 6, 'right');
+        plantColony(28, 23, 'left');
+        plantColony(29, 2, 'left');
+        plantColony(10, 14, 'right');
+      } else {
+        plantColony(10, 4, 'right');
+        plantColony(45, 5, 'left');
+        plantColony(27, 10, 'right');
+      }
+      stepTryGrowth(20);
+    }
 
     function idx(c, r) {
       return r * COLS + c;
@@ -1567,26 +1592,32 @@ document.addEventListener('DOMContentLoaded', () => {
         pCtx.strokeRect(hoverCell.c * cw + 0.75, hoverCell.r * ch + 0.75, cw - 1.5, ch - 1.5);
       }
 
-      // Coordinate rulers (top: 05..45, left: 05..15)
-      const rulerFont = `400 ${Math.max(8, Math.round(cw * 0.36))}px "IBM Plex Mono", monospace`;
+      // Coordinate rulers (desktop: 05..45 / 05..15, mobile: 05..30 / 05..25)
+      const rulerPx = isMobilePlate
+        ? Math.max(9, Math.round(cw * 0.56))
+        : Math.max(8, Math.round(cw * 0.36));
+      const rulerFont = `400 ${rulerPx}px "IBM Plex Mono", monospace`;
       pCtx.font = rulerFont;
       pCtx.textBaseline = 'middle';
       pCtx.textAlign = 'center';
 
-      for (let c = 5; c <= 45; c += 5) {
+      for (let c = 5; c < COLS; c += 5) {
         const cell = grid[idx(c, 1)];
         pCtx.fillStyle = cell && cell.state === 'G' ? '#0D0E0D' : '#6A6E6A';
         pCtx.fillText(pad(c, 2), (c + 0.5) * cw, 1.45 * ch);
       }
 
-      for (let r = 5; r <= 15; r += 5) {
+      for (let r = 5; r < ROWS; r += 5) {
         const cell = grid[idx(0, r)];
         pCtx.fillStyle = cell && cell.state === 'G' ? '#0D0E0D' : '#6A6E6A';
         pCtx.fillText(pad(r, 2), 0.55 * cw, (r + 0.5) * ch);
       }
 
       // Colony origin reticles & live counters (C01 · 95, C02 · 260, etc.)
-      const labelFont = `500 ${Math.max(9, Math.round(cw * 0.42))}px "IBM Plex Mono", monospace`;
+      const labelPx = isMobilePlate
+        ? Math.max(10, Math.round(cw * 0.64))
+        : Math.max(9, Math.round(cw * 0.42));
+      const labelFont = `500 ${labelPx}px "IBM Plex Mono", monospace`;
       pCtx.font = labelFont;
       pCtx.textBaseline = 'middle';
 
@@ -1612,6 +1643,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function resizeTryPlate() {
+      const nextMobile = window.innerWidth <= 780;
+      if (nextMobile !== isMobilePlate) {
+        resetTryGrid(nextMobile);
+      }
       const rect = pCanvas.getBoundingClientRect();
       pWidth = rect.width;
       pHeight = rect.height;
@@ -1667,11 +1702,8 @@ document.addEventListener('DOMContentLoaded', () => {
       renderTryPlate();
     });
 
-    // Seed initial colonies matching the reference screenshots
-    plantColony(10, 4, 'right');
-    plantColony(45, 5, 'left');
-    plantColony(27, 10, 'right');
-    stepTryGrowth(20);
+    // Seed initial colonies matching desktop / mobile layouts
+    resetTryGrid(isMobilePlate);
 
     // Cohesive excitable wave growth & decay cycle (green -> dark trail -> black)
     setInterval(() => {
