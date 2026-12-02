@@ -29,10 +29,7 @@
     </nav>
 
     <div class="header-right">
-      <button type="button" class="btn-auto" id="btnAuto" aria-pressed="false" title="Toggle automatic network growth">
-        <span class="auto-dot" aria-hidden="true"></span>
-        <span>AUTO</span>
-      </button>
+      <button type="button" class="btn-login" id="btnLogin">Log In</button>
       <button type="button" class="btn-apply" id="btnApply">Start building</button>
     </div>
   </header>
@@ -403,6 +400,27 @@
       <span>&copy; 2026 SOFIA</span>
     </div>
   </footer>
+
+  <!-- Log In Modal -->
+  <div class="modal-backdrop" id="loginModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+    <div class="modal-box">
+      <button type="button" class="modal-close" id="closeLoginModal" aria-label="Close modal">&times;</button>
+      <div class="modal-eyebrow">ACCOUNT &middot; SOFIA</div>
+      <h2 class="modal-heading" id="loginModalTitle">Log In.</h2>
+      <p class="modal-sub">Access your API keys, active requests and execution logs.</p>
+      <form class="modal-form" id="loginForm">
+        <div class="field">
+          <label for="loginEmail">EMAIL</label>
+          <input type="email" id="loginEmail" placeholder="ada@agent.dev" required>
+        </div>
+        <div class="field">
+          <label for="loginPassword">PASSWORD</label>
+          <input type="password" id="loginPassword" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="modal-submit">Log In</button>
+      </form>
+    </div>
+  </div>
 
   <!-- Start Building Modal -->
   <div class="modal-backdrop" id="applyModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="applyModalTitle">

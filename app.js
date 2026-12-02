@@ -28,10 +28,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Controls & Modals
   const btnAuto = document.getElementById('btnAuto');
+  const btnLogin = document.getElementById('btnLogin');
   const btnApply = document.getElementById('btnApply');
   const btnHome = document.getElementById('btnHome');
   const brandHome = document.getElementById('brandHome');
   const btnCode = document.getElementById('btnCode');
+
+  const loginModal = document.getElementById('loginModal');
+  const closeLoginModal = document.getElementById('closeLoginModal');
+  const loginForm = document.getElementById('loginForm');
 
   const applyModal = document.getElementById('applyModal');
   const closeApplyModal = document.getElementById('closeApplyModal');
@@ -687,8 +692,10 @@ document.addEventListener('DOMContentLoaded', () => {
   function startAuto() {
     if (autoRunning) return;
     autoRunning = true;
-    btnAuto.classList.add('is-running');
-    btnAuto.setAttribute('aria-pressed', 'true');
+    if (btnAuto) {
+      btnAuto.classList.add('is-running');
+      btnAuto.setAttribute('aria-pressed', 'true');
+    }
     autoInterval = setInterval(() => {
       const current = getTotalCells();
       if (current >= COLONY_THRESHOLD) {
@@ -714,26 +721,34 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function stopAuto() {
     autoRunning = false;
-    btnAuto.classList.remove('is-running');
-    btnAuto.setAttribute('aria-pressed', 'false');
+    if (btnAuto) {
+      btnAuto.classList.remove('is-running');
+      btnAuto.setAttribute('aria-pressed', 'false');
+    }
     if (autoInterval) {
       clearInterval(autoInterval);
       autoInterval = null;
     }
   }
 
-  btnAuto.addEventListener('click', () => {
-    if (autoRunning) {
-      stopAuto();
-    } else {
-      startAuto();
-    }
-  });
+  if (btnAuto) {
+    btnAuto.addEventListener('click', () => {
+      if (autoRunning) {
+        stopAuto();
+      } else {
+        startAuto();
+      }
+    });
+  }
 
   // --- Scroll to Grow / Shrink (Lock landing page until all 5 stages & texts appear) ---
   let wheelCooldown = false;
   window.addEventListener('wheel', (e) => {
-    if (applyModal.classList.contains('is-open') || codeModal.classList.contains('is-open')) return;
+    if (
+      applyModal.classList.contains('is-open') ||
+      codeModal.classList.contains('is-open') ||
+      (loginModal && loginModal.classList.contains('is-open'))
+    ) return;
 
     // If user is already scrolled down into the residency page, allow normal scrolling
     if (window.scrollY > 4) return;
@@ -844,6 +859,26 @@ document.addEventListener('DOMContentLoaded', () => {
     el.setAttribute('aria-hidden', 'true');
   }
 
+  if (btnLogin && loginModal) {
+    btnLogin.addEventListener('click', () => openModal(loginModal));
+  }
+  if (closeLoginModal && loginModal) {
+    closeLoginModal.addEventListener('click', () => closeModal(loginModal));
+  }
+  if (loginModal) {
+    loginModal.addEventListener('click', (e) => {
+      if (e.target === loginModal) closeModal(loginModal);
+    });
+  }
+  if (loginForm && loginModal) {
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      closeModal(loginModal);
+      loginForm.reset();
+      showToast('SIGNED IN · WELCOME BACK TO SOFIA');
+    });
+  }
+
   btnApply.addEventListener('click', () => openModal(applyModal));
   if (seasonLabelEl) {
     seasonLabelEl.addEventListener('click', () => {
@@ -883,6 +918,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.key === 'Escape') {
       closeModal(applyModal);
       closeModal(codeModal);
+      if (loginModal) closeModal(loginModal);
     }
   });
 

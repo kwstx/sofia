@@ -135,53 +135,39 @@ html, body {
   color: var(--text-bright);
 }
 
-/* Right Header Controls: [■ AUTO] [Apply] */
+/* Right Header Controls: [Log In] [Start building] */
 .header-right {
   display: flex;
   align-items: center;
   gap: 10px;
 }
 
-.btn-auto {
+.btn-login {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  justify-content: center;
   height: clamp(28px, 3.8vh, 34px);
-  padding: 0 14px;
+  padding: 0 16px;
   border-radius: 9999px;
   background-color: transparent;
   border: 1px solid var(--border-strong);
-  color: var(--text-main);
-  font-family: var(--font-mono);
-  font-size: clamp(9.5px, 0.72vw, 11px);
-  font-weight: 400;
-  letter-spacing: 0.08em;
+  color: var(--text-bright);
+  font-family: var(--font-sans);
+  font-size: clamp(11.5px, 0.88vw, 13.5px);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
   cursor: pointer;
-  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, transform 0.12s ease;
 }
 
-.btn-auto:hover {
+.btn-login:hover {
   border-color: #4A524A;
-  background-color: rgba(255, 255, 255, 0.03);
+  background-color: rgba(255, 255, 255, 0.04);
 }
 
-.btn-auto.is-running {
-  border-color: var(--green);
-  color: var(--green);
-}
-
-.btn-auto.is-running .auto-dot {
-  background-color: var(--green);
-  box-shadow: 0 0 8px var(--green);
-}
-
-.auto-dot {
-  width: 6px;
-  height: 6px;
-  background-color: var(--text-bright);
-  display: inline-block;
-  border-radius: 0.5px;
-  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+.btn-login:active {
+  transform: scale(0.97);
 }
 
 .btn-apply {
